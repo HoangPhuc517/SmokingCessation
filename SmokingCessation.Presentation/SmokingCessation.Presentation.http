@@ -1,0 +1,6 @@
+@SmokingCessation.Presentation_HostAddress = http://localhost:5291
+
+GET {{SmokingCessation.Presentation_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

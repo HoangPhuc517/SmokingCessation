@@ -1,0 +1,42 @@
+[
+  {
+    "Id": "b3c4d5e6-f7a8-9b0c-1d2e-3f4a5b6c7d8e",
+    "Name": "Quitters Club",
+    "Description": "A group for people quitting smoking.",
+    "TotalMembers": 2,
+    "IsPublic": true,
+    "CreateBy": "b1a7c1e2-1234-4cde-8a2b-123456789abc"
+  },
+  {
+    "Id": "c4d5e6f7-a8b9-0c1d-2e3f-4a5b6c7d8e9f",
+    "Name": "Motivation Group",
+    "Description": "Motivate each other to quit smoking.",
+    "TotalMembers": 3,
+    "IsPublic": true,
+    "CreateBy": "c2b8d2e3-2345-5def-9b3c-23456789abcd"
+  },
+  {
+    "Id": "d5e6f7a8-b9c0-1d2e-3f4a-5b6c7d8e9f0a",
+    "Name": "Progress Group",
+    "Description": "Share your progress.",
+    "TotalMembers": 4,
+    "IsPublic": false,
+    "CreateBy": "e3f4a5b6-7890-4cde-8a2b-123456789abc"
+  },
+  {
+    "Id": "e6f7a8b9-0c1d-2e3f-4a5b-6c7d8e9f0a1b",
+    "Name": "Tips Group",
+    "Description": "Share tips and tricks.",
+    "TotalMembers": 5,
+    "IsPublic": true,
+    "CreateBy": "f5a6b7c8-9012-4def-8b3c-23456789abcd"
+  },
+  {
+    "Id": "f7a8b9c0-1d2e-3f4a-5b6c-7d8e9f0a1b2c",
+    "Name": "Encouragement Group",
+    "Description": "Encourage each other.",
+    "TotalMembers": 2,
+    "IsPublic": false,
+    "CreateBy": "a7b8c9d0-1234-4cde-8a2b-123456789abc"
+  }
+] 

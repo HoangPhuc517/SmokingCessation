@@ -1,0 +1,52 @@
+[
+  {
+    "Id": "b2c3d4e5-f6a7-8b9c-0d1e-2f3a4b5c6d7e",
+    "Name": "Phase 1",
+    "Description": "Reduce smoking by half.",
+    "PhaseNumber": 1,
+    "StartDate": "2024-06-01T00:00:00",
+    "EndDate": "2024-06-15T00:00:00",
+    "CigarettesPerDay": 10,
+    "QuitPlanId": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d"
+  },
+  {
+    "Id": "c3d4e5f6-a7b8-9c0d-1e2f-3a4b5c6d7e8f",
+    "Name": "Phase 2",
+    "Description": "Reduce to 5 cigarettes per day.",
+    "PhaseNumber": 2,
+    "StartDate": "2024-06-16T00:00:00",
+    "EndDate": "2024-06-30T00:00:00",
+    "CigarettesPerDay": 5,
+    "QuitPlanId": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d"
+  },
+  {
+    "Id": "d4e5f6a7-b8c9-0d1e-2f3a-4b5c6d7e8f9b",
+    "Name": "Family Phase",
+    "Description": "Reduce for family.",
+    "PhaseNumber": 1,
+    "StartDate": "2024-06-02T00:00:00",
+    "EndDate": "2024-06-16T00:00:00",
+    "CigarettesPerDay": 8,
+    "QuitPlanId": "b2c3d4e5-f6a7-8b9c-0d1e-2f3a4b5c6d7e"
+  },
+  {
+    "Id": "e5f6a7b8-c9d0-1e2f-3a4b-5c6d7e8f9a0c",
+    "Name": "Money Phase",
+    "Description": "Reduce for saving money.",
+    "PhaseNumber": 1,
+    "StartDate": "2024-06-03T00:00:00",
+    "EndDate": "2024-06-17T00:00:00",
+    "CigarettesPerDay": 7,
+    "QuitPlanId": "c3d4e5f6-a7b8-9c0d-1e2f-3a4b5c6d7e8f"
+  },
+  {
+    "Id": "f6a7b8c9-d0e1-2f3a-4b5c-6d7e8f9a0b1c",
+    "Name": "Challenge Phase",
+    "Description": "Reduce for challenge.",
+    "PhaseNumber": 1,
+    "StartDate": "2024-06-04T00:00:00",
+    "EndDate": "2024-06-18T00:00:00",
+    "CigarettesPerDay": 6,
+    "QuitPlanId": "d4e5f6a7-b8c9-0d1e-2f3a-4b5c6d7e8f9a"
+  }
+] 

@@ -1,0 +1,37 @@
+[
+  {
+    "Id": "b0c1d2e3-4f5a-4b7c-b8d9-0f1a2b3c4d5e",
+    "Name": "General Chat",
+    "Status": "Active",
+    "UserId": "b1a7c1e2-1234-4cde-8a2b-123456789abc",
+    "CoachId": "c2b8d2e3-2345-5def-9b3c-23456789abcd"
+  },
+  {
+    "Id": "e1f2a3b4-5c6d-4e7f-8a9b-1c2d3e4f5a6b",
+    "Name": "Motivation Room",
+    "Status": "Active",
+    "UserId": "c2b8d2e3-2345-5def-9b3c-23456789abcd",
+    "CoachId": "e3f4a5b6-7890-4cde-8a2b-123456789abc"
+  },
+  {
+    "Id": "a7b8c9d0-1e2f-4a3b-8c7d-6e5f4a3b2c1d",
+    "Name": "Progress Chat",
+    "Status": "Active",
+    "UserId": "e3f4a5b6-7890-4cde-8a2b-123456789abc",
+    "CoachId": "f5a6b7c8-9012-4def-8b3c-23456789abcd"
+  },
+  {
+    "Id": "c3d4e5f6-7a8b-4c9d-b0e1-2f3a4b5c6d7e",
+    "Name": "Tips Room",
+    "Status": "Active",
+    "UserId": "f5a6b7c8-9012-4def-8b3c-23456789abcd",
+    "CoachId": "a7b8c9d0-1234-4cde-8a2b-123456789abc"
+  },
+  {
+    "Id": "d8e9f0a1-b2c3-4d5e-8f7a-6b5c4d3e2f1a",
+    "Name": "Encouragement Chat",
+    "Status": "Active",
+    "UserId": "a7b8c9d0-1234-4cde-8a2b-123456789abc",
+    "CoachId": "b1a7c1e2-1234-4cde-8a2b-123456789abc"
+  }
+] 

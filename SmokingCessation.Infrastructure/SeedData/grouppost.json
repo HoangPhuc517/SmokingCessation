@@ -1,0 +1,42 @@
+[
+  {
+    "Id": "b4c5d6e7-f8a9-b0c1-d2e3-f4a5b6c7d8e9",
+    "GroupId": "b3c4d5e6-f7a8-9b0c-1d2e-3f4a5b6c7d8e",
+    "AuthorId": "b1a7c1e2-1234-4cde-8a2b-123456789abc",
+    "Title": "Welcome Post",
+    "Content": "Welcome to the group!",
+    "CreatedAt": "2024-06-01T10:00:00"
+  },
+  {
+    "Id": "c5d6e7f8-a9b0-c1d2-e3f4-a5b6c7d8e9f1",
+    "GroupId": "b3c4d5e6-f7a8-9b0c-1d2e-3f4a5b6c7d8e",
+    "AuthorId": "c2b8d2e3-2345-5def-9b3c-23456789abcd",
+    "Title": "Motivation",
+    "Content": "Keep going everyone!",
+    "CreatedAt": "2024-06-02T10:00:00"
+  },
+  {
+    "Id": "d6e7f8a9-b0c1-d2e3-f4a5-b6c7d8e9f0b2",
+    "GroupId": "b3c4d5e6-f7a8-9b0c-1d2e-3f4a5b6c7d8e",
+    "AuthorId": "e3f4a5b6-7890-4cde-8a2b-123456789abc",
+    "Title": "Progress",
+    "Content": "Made it one more day!",
+    "CreatedAt": "2024-06-03T10:00:00"
+  },
+  {
+    "Id": "e7f8a9b0-1c2d-3e4f-5a6b-7c8d9e0f1a2c",
+    "GroupId": "b3c4d5e6-f7a8-9b0c-1d2e-3f4a5b6c7d8e",
+    "AuthorId": "f5a6b7c8-9012-4def-8b3c-23456789abcd",
+    "Title": "Tips",
+    "Content": "Drink more water!",
+    "CreatedAt": "2024-06-04T10:00:00"
+  },
+  {
+    "Id": "f8a9b0c1-2d3e-4f5a-6b7c-8d9e0f1a2b3d",
+    "GroupId": "b3c4d5e6-f7a8-9b0c-1d2e-3f4a5b6c7d8e",
+    "AuthorId": "a7b8c9d0-1234-4cde-8a2b-123456789abc",
+    "Title": "Encouragement",
+    "Content": "You can do it!",
+    "CreatedAt": "2024-06-05T10:00:00"
+  }
+] 

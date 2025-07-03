@@ -1,0 +1,37 @@
+[
+  {
+    "Id": "d6e9f8a9-b0c1-d2e3-f3a5-b6c7d6e9f0a1",
+    "Content": "Hello, welcome to the chat!",
+    "IsRead": false,
+    "ChatBoxId": "b0c1d2e3-4f5a-4b7c-b8d9-0f1a2b3c4d5e",
+    "SenderId": "b1a7c1e2-1234-4cde-8a2b-123456789abc"
+  },
+  {
+    "Id": "e7f8a9b0-1c2d-3e4f-5a6b-7c8d9e0f1a2d",
+    "Content": "How's everyone doing?",
+    "IsRead": true,
+    "ChatBoxId": "b0c1d2e3-4f5a-4b7c-b8d9-0f1a2b3c4d5e",
+    "SenderId": "c2b8d2e3-2345-5def-9b3c-23456789abcd"
+  },
+  {
+    "Id": "f8a9b0c1-2d3e-4f5a-6b7c-8d9e0f1a2b3e",
+    "Content": "Keep up the good work!",
+    "IsRead": false,
+    "ChatBoxId": "b0c1d2e3-4f5a-4b7c-b8d9-0f1a2b3c4d5e",
+    "SenderId": "e3f4a5b6-7890-4cde-8a2b-123456789abc"
+  },
+  {
+    "Id": "a9b0c1d2-3e4f-5a6b-7c8d-9e0f1a2b3c4e",
+    "Content": "Stay strong!",
+    "IsRead": true,
+    "ChatBoxId": "b0c1d2e3-4f5a-4b7c-b8d9-0f1a2b3c4d5e",
+    "SenderId": "f5a6b7c8-9012-4def-8b3c-23456789abcd"
+  },
+  {
+    "Id": "b0c1d2e3-4f5a-6b7c-8d9e-0f1a2b3c4d5f",
+    "Content": "We can do this together!",
+    "IsRead": false,
+    "ChatBoxId": "b0c1d2e3-4f5a-4b7c-b8d9-0f1a2b3c4d5e",
+    "SenderId": "a7b8c9d0-1234-4cde-8a2b-123456789abc"
+  }
+] 

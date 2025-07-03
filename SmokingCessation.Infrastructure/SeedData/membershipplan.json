@@ -1,0 +1,47 @@
+[
+  {
+    "Id": "f7a8b9c0-1d2e-3f4a-5b6c-7d8e9f0a1b2c",
+    "Name": "Premium Plan",
+    "Type": "Premium",
+    "Description": "Access to all features.",
+    "Price": 199.99,
+    "DurationInDays": 180,
+    "Features": "All features included"
+  },
+  {
+    "Id": "a8b9c0d1-2e3f-4a5b-6c7d-8e9f0a1b2c3d",
+    "Name": "Basic Plan",
+    "Type": "Basic",
+    "Description": "Basic access.",
+    "Price": 99.99,
+    "DurationInDays": 90,
+    "Features": "Basic features"
+  },
+  {
+    "Id": "b9c0d1e2-3f4a-5b6c-7d8e-9f0a1b2c3d4e",
+    "Name": "Standard Plan",
+    "Type": "Standard",
+    "Description": "Standard access.",
+    "Price": 149.99,
+    "DurationInDays": 120,
+    "Features": "Standard features"
+  },
+  {
+    "Id": "c0d1e2f3-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+    "Name": "Family Plan",
+    "Type": "Family",
+    "Description": "Family access.",
+    "Price": 179.99,
+    "DurationInDays": 365,
+    "Features": "Family features"
+  },
+  {
+    "Id": "d1e2f3a4-5b6c-7d8e-9f0a-1b2c3d4e5f6a",
+    "Name": "Student Plan",
+    "Type": "Student",
+    "Description": "Student access.",
+    "Price": 49.99,
+    "DurationInDays": 60,
+    "Features": "Student features"
+  }
+] 

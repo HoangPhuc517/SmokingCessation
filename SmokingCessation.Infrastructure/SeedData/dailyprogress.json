@@ -1,0 +1,62 @@
+[
+  {
+    "Id": "c4d5e6f7-8a9b-0c1d-2e3f-4a5b6c7d8e9f",
+    "CigarettesSmoked": 5,
+    "HealthStatus": "Good",
+    "MoneySaved": 50.0,
+    "MoodRating": 8,
+    "CravingRating": 3,
+    "Triggers": "Stress",
+    "StartDate": "2024-06-01T00:00:00",
+    "Note": "Felt good today.",
+    "UserId": "b1a7c1e2-1234-4cde-8a2b-123456789abc"
+  },
+  {
+    "Id": "d7e8f9a0-1b2c-3d4e-5f6a-7b8c9d0e1f2a",
+    "CigarettesSmoked": 3,
+    "HealthStatus": "Average",
+    "MoneySaved": 30.0,
+    "MoodRating": 6,
+    "CravingRating": 5,
+    "Triggers": "Work",
+    "StartDate": "2024-06-02T00:00:00",
+    "Note": "Had some cravings.",
+    "UserId": "c2b8d2e3-2345-5def-9b3c-23456789abcd"
+  },
+  {
+    "Id": "e8f9a0b1-2c3d-4e5f-6a7b-8c9d0e1f2a3b",
+    "CigarettesSmoked": 7,
+    "HealthStatus": "Poor",
+    "MoneySaved": 10.0,
+    "MoodRating": 4,
+    "CravingRating": 7,
+    "Triggers": "Social",
+    "StartDate": "2024-06-03T00:00:00",
+    "Note": "Difficult day.",
+    "UserId": "e3f4a5b6-7890-4cde-8a2b-123456789abc"
+  },
+  {
+    "Id": "f9a0b1c2-3d4e-5f6a-7b8c-9d0e1f2a3b4c",
+    "CigarettesSmoked": 2,
+    "HealthStatus": "Good",
+    "MoneySaved": 60.0,
+    "MoodRating": 9,
+    "CravingRating": 2,
+    "Triggers": "Family",
+    "StartDate": "2024-06-04T00:00:00",
+    "Note": "Feeling positive.",
+    "UserId": "f5a6b7c8-9012-4def-8b3c-23456789abcd"
+  },
+  {
+    "Id": "a0b1c2d3-4e5f-6a7b-8c9d-0e1f2a3b4c5d",
+    "CigarettesSmoked": 4,
+    "HealthStatus": "Average",
+    "MoneySaved": 40.0,
+    "MoodRating": 7,
+    "CravingRating": 4,
+    "Triggers": "Stress",
+    "StartDate": "2024-06-05T00:00:00",
+    "Note": "Managed stress well.",
+    "UserId": "a7b8c9d0-1234-4cde-8a2b-123456789abc"
+  }
+] 

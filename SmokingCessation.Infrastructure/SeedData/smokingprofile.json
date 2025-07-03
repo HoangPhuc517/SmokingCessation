@@ -1,0 +1,62 @@
+[
+  {
+    "Id": "d5e6f7a8-9b0c-1d2e-3f4a-5b6c7d8e9f0a",
+    "CigarettesPerDay": 10,
+    "CigarettePrice": 2.5,
+    "CigarettesPerPack": 20,
+    "SmokingYears": 5,
+    "Nicotine": "Medium",
+    "SmokingTriggers": "Stress, Social",
+    "QuitAttempts": 2,
+    "HealthConcerns": "Cough",
+    "UserId": "b1a7c1e2-1234-4cde-8a2b-123456789abc"
+  },
+  {
+    "Id": "e7f8a9b0-1c2d-3e4f-5a6b-7c8d9e0f1a2b",
+    "CigarettesPerDay": 8,
+    "CigarettePrice": 3.0,
+    "CigarettesPerPack": 20,
+    "SmokingYears": 2,
+    "Nicotine": "Low",
+    "SmokingTriggers": "Work",
+    "QuitAttempts": 1,
+    "HealthConcerns": "None",
+    "UserId": "c2b8d2e3-2345-5def-9b3c-23456789abcd"
+  },
+  {
+    "Id": "f8a9b0c1-2d3e-4f5a-6b7c-8d9e0f1a2b3c",
+    "CigarettesPerDay": 12,
+    "CigarettePrice": 2.8,
+    "CigarettesPerPack": 20,
+    "SmokingYears": 7,
+    "Nicotine": "High",
+    "SmokingTriggers": "Social",
+    "QuitAttempts": 3,
+    "HealthConcerns": "Asthma",
+    "UserId": "e3f4a5b6-7890-4cde-8a2b-123456789abc"
+  },
+  {
+    "Id": "a9b0c1d2-3e4f-5a6b-7c8d-9e0f1a2b3c4d",
+    "CigarettesPerDay": 5,
+    "CigarettePrice": 2.2,
+    "CigarettesPerPack": 20,
+    "SmokingYears": 1,
+    "Nicotine": "Low",
+    "SmokingTriggers": "Family",
+    "QuitAttempts": 0,
+    "HealthConcerns": "None",
+    "UserId": "f5a6b7c8-9012-4def-8b3c-23456789abcd"
+  },
+  {
+    "Id": "b0c1d2e3-4f5a-6b7c-8d9e-0f1a2b3c4d5e",
+    "CigarettesPerDay": 7,
+    "CigarettePrice": 2.6,
+    "CigarettesPerPack": 20,
+    "SmokingYears": 3,
+    "Nicotine": "Medium",
+    "SmokingTriggers": "Stress",
+    "QuitAttempts": 2,
+    "HealthConcerns": "Cough",
+    "UserId": "a7b8c9d0-1234-4cde-8a2b-123456789abc"
+  }
+] 
