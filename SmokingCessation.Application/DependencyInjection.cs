@@ -1,5 +1,6 @@
 ﻿using MediatR.NotificationPublishers;
 using Microsoft.Extensions.DependencyInjection;
+using SmokingCessation.Application.Mappers;
 
 namespace SmokingCessation.Application
 {
@@ -13,7 +14,9 @@ namespace SmokingCessation.Application
 				cfg.NotificationPublisher = new TaskWhenAllPublisher();
 			});
 
-			return services;
+			services.AddAutoMapper(typeof(MappingProfile).Assembly);
+
+            return services;
 		}
 	}
 }

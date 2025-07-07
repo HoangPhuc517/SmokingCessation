@@ -60,5 +60,14 @@
 		public const string ErrorMessageTransactionNotFound = "Không tìm thấy giao dịch.";
 		public const string ErrorMessageCantNotUpdateSchedule = "Lịch trình này không được phép chỉnh sửa.";
 		public const string ErrorMessageIncorrectConfirm = "Mật khẩu xác nhận không khớp.";
-	}
+
+        #region Create Object Error
+        public const string ErrorMessageCreateObject = "An error occurred while creating.";
+        public const string ErrorMessageUpdateObject = "An error occurred while updating.";
+        public const string ErrorMessageDeleteObject = "An error occurred while deleting.";
+        public const string ErrorMessageGetObject = "An error occurred while retrieving the object.";
+        public const string ErrorMessageGetObjects = "An error occurred while retrieving the objects.";
+        public const string ErrorMessageObjectNull = "Object cannot be null.";
+        #endregion
+    }
 }
