@@ -3,35 +3,30 @@
     "Id": "f1a2b3c4-5d6e-7f8a-9b0c-1d2e3f4a5b6c",
     "Rating": 5,
     "Comment": "Very helpful!",
-    "UserId": "b1a7c1e2-1234-4cde-8a2b-123456789abc",
-    "CoachId": "c2b8d2e3-2345-5def-9b3c-23456789abcd"
+    "UserId": "b1a7c1e2-1234-4cde-8a2b-123456789abc"
   },
   {
     "Id": "e2b3c4d5-6f7a-8b9c-0d1e-2f3a4b5c6d7e",
     "Rating": 4,
     "Comment": "Good advice!",
-    "UserId": "c2b8d2e3-2345-5def-9b3c-23456789abcd",
-    "CoachId": "e3f4a5b6-7890-4cde-8a2b-123456789abc"
+    "UserId": "c2b8d2e3-2345-5def-9b3c-23456789abcd"
   },
   {
     "Id": "d3c4e5f6-7a8b-9c0d-1e2f-3a4b5c6d7e8f",
     "Rating": 3,
     "Comment": "Average experience.",
-    "UserId": "e3f4a5b6-7890-4cde-8a2b-123456789abc",
-    "CoachId": "f5a6b7c8-9012-4def-8b3c-23456789abcd"
+    "UserId": "e3f4a5b6-7890-4cde-8a2b-123456789abc"
   },
   {
     "Id": "c4d5e6f7-8a9b-0c1d-2e3f-4a5b6c7d8e9f",
     "Rating": 5,
     "Comment": "Excellent support!",
-    "UserId": "f5a6b7c8-9012-4def-8b3c-23456789abcd",
-    "CoachId": "a7b8c9d0-1234-4cde-8a2b-123456789abc"
+    "UserId": "f5a6b7c8-9012-4def-8b3c-23456789abcd"
   },
   {
     "Id": "b5c6d7e8-9f0a-1b2c-3d4e-5f6a7b8c9d0e",
     "Rating": 4,
     "Comment": "Nice encouragement!",
-    "UserId": "a7b8c9d0-1234-4cde-8a2b-123456789abc",
-    "CoachId": "b1a7c1e2-1234-4cde-8a2b-123456789abc"
+    "UserId": "a7b8c9d0-1234-4cde-8a2b-123456789abc"
   }
 ] 

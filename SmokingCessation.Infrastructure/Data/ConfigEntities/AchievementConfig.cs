@@ -14,6 +14,7 @@ namespace SmokingCessation.Infrastructure.Data.ConfigEntities
             builder.Property(x => x.Description).HasMaxLength(1000);
             builder.Property(x => x.IconUrl).HasMaxLength(255);
             builder.Property(x => x.Criteria).HasMaxLength(255);
+            builder.Property(x => x.Type).HasMaxLength(50);
             builder.Property(x => x.Points).IsRequired();
             builder.HasMany(x => x.UserAchievements)
                 .WithOne(ua => ua.Achievement)
