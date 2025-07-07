@@ -8,9 +8,6 @@ namespace SmokingCessation.Domain.Entities
         public int Rating { get; set; }
         public string? Comment { get; set; }
         public Guid UserId { get; set; }
-        public Guid CoachId { get; set; }
-
         public User User { get; set; }
-        public User Coach { get; set; }
     }
 } 
