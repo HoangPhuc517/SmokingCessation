@@ -11,7 +11,6 @@ namespace SmokingCessation.Application.DTOs.BlogDTO
         public string Title { get; set; }
         public string Content { get; set; }
         public string? Image { get; set; }
-        public int CommentsCount { get; set; }
         public Guid UserId { get; set; }
     }
 }
