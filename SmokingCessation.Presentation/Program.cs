@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using SmokingCessation.Infrastructure.Data;
 using SmokingCessation.Infrastructure.Hubs;
+using SmokingCessation.Infrastructure.Middleware;
 using SmokingCessation.Infrastructure.SeedData;
 using SmokingCessation.Presentation;
 using System;
@@ -42,6 +43,8 @@ using (var scope = app.Services.CreateScope())
 		logger.LogError(ex, "An error occurred while migrating or seeding the database.");
 	}
 }
+
+app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 app.MapHub<NotificationHub>("/notificationHub");
 
