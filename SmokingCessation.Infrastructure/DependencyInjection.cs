@@ -1,10 +1,7 @@
-﻿using LocalExplorer.Services.Services;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using SmokingCessation.Domain.Interfaces.Repositories;
-using SmokingCessation.Domain.Interfaces.Services;
 using SmokingCessation.Domain.Interfaces.UOW;
 using SmokingCessation.Domain.Options;
 using SmokingCessation.Infrastructure.Data;
@@ -26,7 +23,6 @@ namespace SmokingCessation.Infrastructure
 
 			services.AddScoped<IUnitOfWork, UnitOfWork>();
 			services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
-			services.AddScoped<IUserService, UserService>();
 			services.AddScoped<INotificationSender, NotificationSender>();
 
 			return services;

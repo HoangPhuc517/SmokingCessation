@@ -11,7 +11,6 @@ namespace SmokingCessation.Domain
 			services.Configure<ConnectionStringOptions>(configuration.GetSection(ConnectionStringOptions.SectionName));
 
 
-
 			return services;
 		}
 	}

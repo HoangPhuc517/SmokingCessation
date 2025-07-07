@@ -2,7 +2,8 @@
 using SmokingCessation.Application.Queries;
 using SmokingCessation.Domain.Base;
 using SmokingCessation.Domain.Entities;
-using SmokingCessation.Domain.Interfaces.Services;
+using SmokingCessation.Domain.Interfaces.Repositories;
+using SmokingCessation.Domain.Interfaces.UOW;
 using SmokingCessation.Domain.Store;
 using System;
 using System.Collections.Generic;
@@ -14,16 +15,18 @@ namespace SmokingCessation.Application.Handlers
 {
 	public class GetAllUsersHandler : IRequestHandler<GetAllUsersQuery, BasePaginatedList<User>>
 	{
-		 private readonly IUserService _userService;
+		 private readonly IUnitOfWork _unitOfWork;
 
-		public GetAllUsersHandler(IUserService userService)
+		public GetAllUsersHandler(IUnitOfWork unitOfWork)
 		{
-			_userService = userService;
+			_unitOfWork = unitOfWork;
 		}
 
 		public async Task<BasePaginatedList<User>> Handle(GetAllUsersQuery request, CancellationToken cancellationToken)
 		{
-			return await _userService.GetAllUser(0, 100);
+			return await _unitOfWork
+				.GetRepository<User>()
+				.GetPagging(_unitOfWork.GetRepository<User>().Entities, request.SpecParams.PageIndex, request.SpecParams.PageSize);
 		}
 	}
 }
