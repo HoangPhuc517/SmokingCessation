@@ -10,6 +10,7 @@ namespace SmokingCessation.Domain.Entities
         public string Description { get; set; }
         public string IconUrl { get; set; }
         public string Criteria { get; set; }
+        public string Type { get; set; }
         public int Points { get; set; }
 
         public ICollection<UserAchievement> UserAchievements { get; set; }
