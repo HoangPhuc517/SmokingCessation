@@ -20,6 +20,7 @@
   <ItemGroup>
     <Folder Include="Commands\" />
     <Folder Include="Mappers\" />
+    <Folder Include="DTOs\" />
   </ItemGroup>
 
 </Project>
