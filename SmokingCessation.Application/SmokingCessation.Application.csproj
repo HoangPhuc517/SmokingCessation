@@ -18,8 +18,4 @@
     <ProjectReference Include="..\SmokingCessation.Domain\SmokingCessation.Domain.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Commands\" />
-  </ItemGroup>
-
 </Project>

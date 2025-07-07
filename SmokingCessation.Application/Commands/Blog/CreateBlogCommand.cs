@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace SmokingCessation.Application.Queries.Blog
+namespace SmokingCessation.Application.Commands.Blog
 {
     public class CreateBlogCommand : IRequest<string>
     {
