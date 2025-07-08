@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using SmokingCessation.Infrastructure.Data;
 using SmokingCessation.Infrastructure.Hubs;
+using SmokingCessation.Infrastructure.Hubs.ChatHubConfig;
 using SmokingCessation.Infrastructure.Middleware;
 using SmokingCessation.Infrastructure.SeedData;
 using SmokingCessation.Presentation;
@@ -47,6 +48,14 @@ using (var scope = app.Services.CreateScope())
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 app.MapHub<NotificationHub>("/notificationHub");
+
+app.MapHub<ChatHub>("/chathub", options =>
+{
+    options.Transports =
+        Microsoft.AspNetCore.Http.Connections.HttpTransportType.WebSockets |
+        Microsoft.AspNetCore.Http.Connections.HttpTransportType.ServerSentEvents |
+        Microsoft.AspNetCore.Http.Connections.HttpTransportType.LongPolling;
+});
 
 app.UseHttpsRedirection();
 
