@@ -6,7 +6,7 @@ using SmokingCessation.Domain.DTOs.PayOsDTO;
 
 namespace SmokingCessation.Presentation.Controllers
 {
-	[Route("api/[controller]")]
+	[Route("api/payos")]
 	[ApiController]
 	public class PayOsController(ISender sender) : ControllerBase
 	{

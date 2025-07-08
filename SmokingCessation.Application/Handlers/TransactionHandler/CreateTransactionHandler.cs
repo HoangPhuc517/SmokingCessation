@@ -59,7 +59,7 @@ namespace SmokingCessation.Application.Handlers.TransactionHandler
 			catch (Exception ex)
 			{
 				_unitOfWork.RollBack();
-				throw new Exception(ex.Message);
+				throw new BaseException(StatusCodes.Status500InternalServerError, ex.Message);
 			}
 		}
 	}

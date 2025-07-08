@@ -42,7 +42,7 @@ namespace SmokingCessation.Application.Handlers.TransactionHandler
 					{
 
 						var subscription = await _unitOfWork.GetRepository<Subscription>()
-						.FindByAndInclude(s => s.Id == transaction.SubscriptionId, s => s.PlanId);
+						.FindByAndInclude(s => s.Id == transaction.SubscriptionId, s => s.Plan);
 
 						subscription.StartDate = DateTime.UtcNow;
 						subscription.EndDate = subscription.StartDate.AddDays(subscription.Plan.DurationInDays);
