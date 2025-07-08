@@ -91,14 +91,22 @@ namespace SmokingCessation.Presentation
 					OnMessageReceived = context =>
 					{
 						var path = context.HttpContext.Request.Path;
-						if (path.StartsWithSegments("/notificationHub") &&
+						if ((path.StartsWithSegments("/notificationHub") || path.StartsWithSegments("/chatHub")) &&
 							context.Request.Query.TryGetValue("access_token", out var accessToken))
 						{
 							context.Token = accessToken.ToString().Replace("Bearer ", "", StringComparison.OrdinalIgnoreCase).Trim();
 						}
 						return Task.CompletedTask;
 					},
-					OnChallenge = async context =>
+
+                    OnAuthenticationFailed = context =>
+                    {
+                        context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+                        return Task.CompletedTask;
+                    },
+
+
+                    OnChallenge = async context =>
 					{
 						context.HandleResponse();
 
