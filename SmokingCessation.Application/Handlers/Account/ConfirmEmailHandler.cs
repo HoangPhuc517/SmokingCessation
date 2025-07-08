@@ -1,10 +1,4 @@
-﻿using MediatR;
-using Microsoft.AspNetCore.Identity;
-using SmokingCessation.Application.Commands.Account;
-using SmokingCessation.Domain.Base;
-using SmokingCessation.Domain.Entities;
-using SmokingCessation.Domain.Store;
-using System.Net;
+﻿
 
 namespace SmokingCessation.Application.Handlers.Account
 {

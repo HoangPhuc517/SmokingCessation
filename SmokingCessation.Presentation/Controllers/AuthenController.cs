@@ -1,13 +1,8 @@
-﻿using MediatR;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-using SmokingCessation.Application.Commands.Account;
-using SmokingCessation.Domain.AuthenDTO;
-using SmokingCessation.Domain.Base;
+﻿
 
 namespace SmokingCessation.Presentation.Controllers
 {
-	[Route("api/[controller]")]
+    [Route("api/auth")]
 	[ApiController]
 	public class AuthenController(ISender sender) : ControllerBase
 	{
@@ -25,8 +20,8 @@ namespace SmokingCessation.Presentation.Controllers
 			var command = new RegisterAccountCommand(request);
 
 			var result = await sender.Send(command);
-			return Ok(result); 
-			}
+			return BaseResponse<string>.OkResponse(result, SuccessMessages.SuccessMessageRegister);
+		}
 
 
 		/// <summary>
@@ -34,18 +29,19 @@ namespace SmokingCessation.Presentation.Controllers
 		/// </summary>
 		/// <param name="model">
 		/// Account có sẵn: 
-		/// - Admin: admin@gmail.com | Admin@123
-		/// - Business: business@gmail.com | Business@123
-		/// - Traveler: traveler@gmail.com | Traveler@123
+		/// - Admin: adminbe@example.com 
+		/// - Coach: phongnguyen@example.com 
+		/// - Member: minh.tran2@example.com 
+		/// **pass: String@123
 		/// </param>
 		/// <returns>Trả về token nếu đăng nhập thành công</returns>
 		[HttpPost("login")]
-		public async Task<ActionResult<BaseResponse<AuthenResponse>>> Login(LoginRequest request)
+		public async Task<ActionResult<BaseResponse<AuthenResponse>>> Login(LoginRequest model)
 		{
-			var command = new LoginAccountCommand(request);
+			var command = new LoginAccountCommand(model);
 
 			var result = await sender.Send(command);
-			return Ok(result);
+			return BaseResponse<AuthenResponse>.OkResponse(result, SuccessMessages.SuccessMessageLogin);
 		}
 
 
@@ -56,7 +52,7 @@ namespace SmokingCessation.Presentation.Controllers
 			var command = new ConfirmEmailCommand(request);
 
 			var result = await sender.Send(command);
-			return Ok(result);
+			return BaseResponse<string>.OkResponse(result);
 		}
 	}
 }

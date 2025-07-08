@@ -11,7 +11,6 @@ global using SmokingCessation.Domain.Base;
 global using SmokingCessation.Domain.Store;
 global using System.Net;
 global using System.Security.Claims;
-global using SmokingCessation.Domain.AuthenDTO;
 global using Microsoft.Extensions.Configuration;
 global using Microsoft.IdentityModel.Tokens;
 global using System.IdentityModel.Tokens.Jwt;

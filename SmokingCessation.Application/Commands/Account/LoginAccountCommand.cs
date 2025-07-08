@@ -1,5 +1,6 @@
-﻿using MediatR;
-using SmokingCessation.Domain.AuthenDTO;
+﻿
+
+using SmokingCessation.Domain.DTOs.AuthenDTO;
 
 namespace SmokingCessation.Application.Commands.Account
 {

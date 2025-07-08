@@ -1,4 +1,4 @@
-﻿using SmokingCessation.Domain.AuthenDTO;
+﻿using SmokingCessation.Domain.DTOs.AuthenDTO;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace SmokingCessation.Domain.Interfaces.Services
 {
-	public interface IAuthenService
+    public interface IAuthenService
 	{
 		Task<string> Register(RegisterRequest request);
 		Task<AuthenResponse> Login(LoginRequest loginModel);

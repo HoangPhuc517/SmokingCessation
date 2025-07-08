@@ -68,6 +68,8 @@
         public const string ErrorMessageGetObject = "An error occurred while retrieving the object.";
         public const string ErrorMessageGetObjects = "An error occurred while retrieving the objects.";
         public const string ErrorMessageObjectNull = "Object cannot be null.";
+        public const string ErrorMessageObjectNotFound = "Object not found.";
+		public const string ErrorMessageObjectAlreadyExists = "Object already exists.";
         #endregion
     }
 }

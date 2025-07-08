@@ -1,9 +1,8 @@
-﻿
-using SmokingCessation.Domain.AuthenDTO;
+﻿using SmokingCessation.Domain.DTOs.AuthenDTO;
 
 namespace SmokingCessation.Domain.Interfaces.Services
 {
-	public interface IUserAgentService
+    public interface IUserAgentService
 	{
 		ClientInfo GetClientInfo();
 	}

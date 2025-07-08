@@ -1,16 +1,4 @@
-﻿using AutoMapper;
-using MediatR;
-using Microsoft.AspNetCore.Http;
-using SmokingCessation.Application.Queries.Blog;
-using SmokingCessation.Domain.Base;
-using SmokingCessation.Domain.Entities;
-using SmokingCessation.Domain.Interfaces.UOW;
-using SmokingCessation.Domain.Store;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿
 
 namespace SmokingCessation.Application.Handlers.BlogHandler
 {
@@ -30,10 +18,13 @@ namespace SmokingCessation.Application.Handlers.BlogHandler
             try
             {
                 var blog = _mapper.Map<BlogPost>(request.CreateBlogRequest);
+                blog.CreatedBy = request.CreateBlogRequest.UserId.ToString(); // CurrentUserID
 
                 if (blog == null) throw new BaseException(StatusCodes.Status400BadRequest, ErrorMessages.ErrorMessageObjectNull);
 
                 await _unitOfWork.GetRepository<BlogPost>().InsertAsync(blog);
+                await _unitOfWork.SaveAsync();
+                _unitOfWork.CommitTransaction();
 
                 return blog.Id.ToString();
             }

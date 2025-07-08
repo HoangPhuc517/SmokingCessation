@@ -1,10 +1,9 @@
-﻿using Microsoft.AspNetCore.Http;
-using SmokingCessation.Domain.AuthenDTO;
-using SmokingCessation.Domain.Interfaces.Services;
+﻿
+using SmokingCessation.Domain.DTOs.AuthenDTO;
 
 namespace SmokingCessation.Infrastructure.Services
 {
-	public class UserArgentService(IHttpContextAccessor _contextAccessor) : IUserAgentService
+    public class UserArgentService(IHttpContextAccessor _contextAccessor) : IUserAgentService
 	{
 		public ClientInfo GetClientInfo()
 		{

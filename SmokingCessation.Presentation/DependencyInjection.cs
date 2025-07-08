@@ -1,24 +1,4 @@
-﻿using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.IdentityModel.Tokens;
-using Microsoft.OpenApi.Models;
-using SmokingCessation.Domain.Entities;
-using System.Security.Claims;
-using System.Text;
-using SmokingCessation.Domain.Store;
-using System.Net;
-using System.Text.Json;
-using Microsoft.AspNetCore.Authentication;
-using SmokingCessation.Infrastructure.Externals.Notification;
-using SmokingCessation.Infrastructure.Data;
-using SmokingCessation.Infrastructure.Hubs;
-using SmokingCessation.Domain.Base;
-using SmokingCessation.Application;
-using SmokingCessation.Infrastructure;
-using SmokingCessation.Domain;
-using SmokingCessation.Domain.Options;
-
+﻿
 namespace SmokingCessation.Presentation
 {
 	public static class DependencyInjection
@@ -91,14 +71,22 @@ namespace SmokingCessation.Presentation
 					OnMessageReceived = context =>
 					{
 						var path = context.HttpContext.Request.Path;
-						if (path.StartsWithSegments("/notificationHub") &&
+						if ((path.StartsWithSegments("/notificationHub") || path.StartsWithSegments("/chatHub")) &&
 							context.Request.Query.TryGetValue("access_token", out var accessToken))
 						{
 							context.Token = accessToken.ToString().Replace("Bearer ", "", StringComparison.OrdinalIgnoreCase).Trim();
 						}
 						return Task.CompletedTask;
 					},
-					OnChallenge = async context =>
+
+                    OnAuthenticationFailed = context =>
+                    {
+                        context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+                        return Task.CompletedTask;
+                    },
+
+
+                    OnChallenge = async context =>
 					{
 						context.HandleResponse();
 

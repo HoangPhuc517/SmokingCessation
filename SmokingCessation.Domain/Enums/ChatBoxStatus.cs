@@ -4,9 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace SmokingCessation.Application.Events
+namespace SmokingCessation.Domain.Enums
 {
-	internal class UserCreatedEvent
-	{
-	}
+    public enum ChatBoxStatus
+    {
+        Normal,
+        Archived
+    }
 }

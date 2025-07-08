@@ -1,0 +1,16 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace SmokingCessation.Domain.DTOs.ChatDTO
+{
+	public class CreateChatMessageRequest
+	{
+		public string Content { get; set; }
+		public bool IsRead { get; set; }
+		public Guid ChatBoxId { get; set; }
+		public Guid SenderId { get; set; }
+	}
+}

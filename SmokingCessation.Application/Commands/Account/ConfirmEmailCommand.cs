@@ -1,14 +1,9 @@
-﻿using MediatR;
-using SmokingCessation.Domain.AuthenDTO;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿
+using SmokingCessation.Domain.DTOs.AuthenDTO;
 
 namespace SmokingCessation.Application.Commands.Account
 {
-	public class ConfirmEmailCommand : IRequest<string>
+    public class ConfirmEmailCommand : IRequest<string>
 	{
 		public ConfirmEmailRequest ConfirmEmailRequest { get; set; }
 

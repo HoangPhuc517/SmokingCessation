@@ -1,8 +1,8 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Identity;
 using SmokingCessation.Application.Commands.Account;
-using SmokingCessation.Domain.AuthenDTO;
 using SmokingCessation.Domain.Base;
+using SmokingCessation.Domain.DTOs.AuthenDTO;
 using SmokingCessation.Domain.Entities;
 using SmokingCessation.Domain.Enums;
 using SmokingCessation.Domain.Interfaces.Services;
@@ -11,7 +11,7 @@ using System.Net;
 
 namespace SmokingCessation.Application.Handlers.Account
 {
-	public class LoginAccountHandler : IRequestHandler<LoginAccountCommand, AuthenResponse>
+    public class LoginAccountHandler : IRequestHandler<LoginAccountCommand, AuthenResponse>
 	{
 
 		private readonly UserManager<User> _userManager;
