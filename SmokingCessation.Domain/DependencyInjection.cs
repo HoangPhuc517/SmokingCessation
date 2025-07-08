@@ -11,6 +11,8 @@ namespace SmokingCessation.Domain
 			services.Configure<ConnectionStringOptions>(configuration.GetSection(ConnectionStringOptions.SectionName));
 
 			services.Configure<MailOptions>(configuration.GetSection(MailOptions.SectionName));
+			services.Configure<FrontEndOptions>(configuration.GetSection(FrontEndOptions.SectionName));
+			services.Configure<PayOSOptions>(configuration.GetSection(PayOSOptions.SectionName));
 			return services;
 		}
 	}

@@ -8,6 +8,7 @@ using SmokingCessation.Domain.Interfaces.UOW;
 using SmokingCessation.Domain.Options;
 using SmokingCessation.Infrastructure.Data;
 using SmokingCessation.Infrastructure.Externals.Notification;
+using SmokingCessation.Infrastructure.Externals.PaymentGateway;
 using SmokingCessation.Infrastructure.Hubs;
 using SmokingCessation.Infrastructure.Hubs.ChatHubConfig;
 using SmokingCessation.Infrastructure.Repositories;
@@ -30,11 +31,24 @@ namespace SmokingCessation.Infrastructure
 			services.AddScoped<INotificationSender, NotificationSender>();
             services.AddScoped<IChatSender, ChatSender>();
 
-
 			services.AddScoped<IEmailService, EmailService>();
 			services.AddScoped<IJwtTokenService, JwtTokenService>();
 			services.AddScoped<IUserAgentService, UserArgentService>();
 			services.AddScoped<IUserContextService, UserContextService>();
+			services.AddScoped<IPayOSService, PayOSService>();
+
+
+			services.AddSingleton(sp =>
+			{
+				var settings = sp.GetRequiredService<IOptions<PayOSOptions>>().Value;
+				if (string.IsNullOrEmpty(settings.ClientId) ||
+					string.IsNullOrEmpty(settings.ApiKey) ||
+					string.IsNullOrEmpty(settings.ChecksumKey))
+				{
+					throw new InvalidOperationException("PayOS configuration is missing or incomplete");
+				}
+				return new PayOS(settings.ClientId, settings.ApiKey, settings.ChecksumKey);
+			});
 
 			return services;
 		}
