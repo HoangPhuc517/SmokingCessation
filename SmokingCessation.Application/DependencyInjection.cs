@@ -14,7 +14,7 @@ namespace SmokingCessation.Application
 				cfg.NotificationPublisher = new TaskWhenAllPublisher();
 			});
 
-			services.AddAutoMapper(typeof(MappingProfile).Assembly);
+			services.AddAutoMapper(typeof(MappingProfile));
 
             return services;
 		}

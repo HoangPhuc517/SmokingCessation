@@ -1,13 +1,8 @@
-﻿using MediatR;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using SmokingCessation.Application.Commands.Chat;
-using SmokingCessation.Application.DTOs.ChatDTO;
-using SmokingCessation.Application.Queries.Chat;
+﻿
 
 namespace SmokingCessation.Presentation.Controllers
 {
-    [Route("api/chat")]
+	[Route("api/chat")]
     [ApiController]
     public class ChatController(ISender sender) : ControllerBase
     {

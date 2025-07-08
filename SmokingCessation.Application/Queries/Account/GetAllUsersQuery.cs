@@ -1,9 +1,4 @@
-﻿using MediatR;
-using SmokingCessation.Domain.Base;
-using SmokingCessation.Domain.Entities;
-using SmokingCessation.Domain.Specifications;
-
-namespace SmokingCessation.Application.Queries
+﻿namespace SmokingCessation.Application.Queries.Account
 {
 	public class GetAllUsersQuery : IRequest<BasePaginatedList<User>>
 	{

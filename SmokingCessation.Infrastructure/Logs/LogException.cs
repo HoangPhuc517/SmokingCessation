@@ -1,5 +1,4 @@
-﻿using Serilog;
-
+﻿
 namespace SmokingCessation.Infrastructure.Logs
 {
 	public static class LogException

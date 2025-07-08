@@ -1,31 +1,11 @@
-﻿using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.IdentityModel.Tokens;
-using Microsoft.OpenApi.Models;
-using SmokingCessation.Domain.Entities;
-using System.Security.Claims;
-using System.Text;
-using SmokingCessation.Domain.Store;
-using System.Net;
-using System.Text.Json;
-using Microsoft.AspNetCore.Authentication;
-using SmokingCessation.Infrastructure.Externals.Notification;
-using SmokingCessation.Infrastructure.Data;
-using SmokingCessation.Infrastructure.Hubs;
-using SmokingCessation.Domain.Base;
-using SmokingCessation.Application;
-using SmokingCessation.Infrastructure;
-using SmokingCessation.Domain;
-using SmokingCessation.Domain.Options;
-
+﻿
 namespace SmokingCessation.Presentation
 {
 	public static class DependencyInjection
 	{
 		public static void AddConfig(this IServiceCollection services, IConfiguration configuration)
 		{
-			services.Configure<ConnectionStringOptions>(configuration.GetSection(ConnectionStringOptions.SectionName));
+			//services.Configure<ConnectionStringOptions>(configuration.GetSection(ConnectionStringOptions.SectionName));
 
 			services.AddApplicationDI()
 			   .AddInfrastructureDI()

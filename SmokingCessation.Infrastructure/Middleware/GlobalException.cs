@@ -1,9 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using SmokingCessation.Infrastructure.Logs;
-using System.Net;
-using System.Text.Json;
-
+﻿
 namespace SmokingCessation.Infrastructure.Middleware
 {
 	public class GlobalException(RequestDelegate next)

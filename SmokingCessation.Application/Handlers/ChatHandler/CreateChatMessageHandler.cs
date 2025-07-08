@@ -1,16 +1,4 @@
-﻿using AutoMapper;
-using MediatR;
-using SmokingCessation.Application.Commands.Chat;
-using SmokingCessation.Application.DTOs.ChatDTO;
-using SmokingCessation.Domain.Entities;
-using SmokingCessation.Domain.Interfaces.Chat;
-using SmokingCessation.Domain.Interfaces.UOW;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
+﻿
 namespace SmokingCessation.Application.Handlers.ChatHandler
 {
     public class CreateChatMessageHandler : IRequestHandler<CreateChatMessageCommand, ChatMessageResponse>

@@ -1,9 +1,4 @@
-﻿using MediatR;
-using Microsoft.AspNetCore.Mvc;
-using SmokingCessation.Application.Queries;
-using SmokingCessation.Domain.Specifications;
-using SmokingCessation.Presentation.Controllers.Base;
-
+﻿
 namespace SmokingCessation.Presentation.Controllers
 {
 	[Route("api/user")]

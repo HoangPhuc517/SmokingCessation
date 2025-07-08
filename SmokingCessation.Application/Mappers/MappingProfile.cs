@@ -1,15 +1,5 @@
 ﻿using AutoMapper;
-using SmokingCessation.Application.DTOs.BlogDTO;
-using SmokingCessation.Application.DTOs.ChatDTO;
-using SmokingCessation.Domain.Base;
-using SmokingCessation.Domain.Entities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection.Metadata;
-using System.Text;
-using System.Threading.Tasks;
-
+using SmokingCessation.Domain.DTOs.AuthenDTO;
 namespace SmokingCessation.Application.Mappers
 {
     public class MappingProfile : Profile
@@ -27,6 +17,7 @@ namespace SmokingCessation.Application.Mappers
             CreateMap<Message, ChatMessageResponse>().ReverseMap();
             CreateMap<Message, CreateChatMessageRequest>().ReverseMap();
             CreateMap<BasePaginatedList<ChatBox>, BasePaginatedList<ChatBoxResponse>>().ReverseMap();
+            CreateMap<User, RegisterRequest>().ReverseMap();
         }
     }
 }

@@ -1,7 +1,4 @@
-﻿using SmokingCessation.Domain.Interfaces.Repositories;
-using SmokingCessation.Domain.Interfaces.UOW;
-using SmokingCessation.Infrastructure.Data;
-
+﻿
 namespace SmokingCessation.Infrastructure.Repositories
 {
 	public class UnitOfWork(DatabaseContext dbContext) : IUnitOfWork

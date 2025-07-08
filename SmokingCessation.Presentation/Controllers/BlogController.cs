@@ -1,17 +1,8 @@
-﻿using MediatR;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using SmokingCessation.Application.DTOs.BlogDTO;
-using SmokingCessation.Application.Handlers.BlogHandler;
-using SmokingCessation.Application.Queries;
-using SmokingCessation.Application.Commands.Blog;
-using SmokingCessation.Domain.Specifications;
-using SmokingCessation.Domain.Base;
-using SmokingCessation.Application.Queries.Blog;
+﻿
 
 namespace SmokingCessation.Presentation.Controllers
 {
-    [Route("api/blog")]
+	[Route("api/blog")]
     [ApiController]
     public class BlogController(ISender sender) : ControllerBase
     {

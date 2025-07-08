@@ -1,16 +1,4 @@
-﻿using AutoMapper;
-using MediatR;
-using Microsoft.AspNetCore.Http;
-using SmokingCessation.Application.Commands.Blog;
-using SmokingCessation.Domain.Base;
-using SmokingCessation.Domain.Entities;
-using SmokingCessation.Domain.Interfaces.UOW;
-using SmokingCessation.Domain.Store;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿
 
 namespace SmokingCessation.Application.Handlers.BlogHandler
 {
