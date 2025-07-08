@@ -1,14 +1,10 @@
-using Microsoft.EntityFrameworkCore;
-using SmokingCessation.Domain.Entities;
-using SmokingCessation.Infrastructure.Data;
-using System.Text.Json;
-
 namespace SmokingCessation.Infrastructure.SeedData
 {
     public static class SeedDataHelper
     {
         public static void SeedAllEntities(DatabaseContext context)
         {
+            SeedRoles(context);
             SeedEntity<User>(context, context.Users, "user.json");
             SeedEntity<MembershipPlan>(context, context.MembershipPlans, "membershipplan.json");
             SeedEntity<BlogPost>(context, context.BlogPosts, "blogpost.json");
@@ -29,6 +25,7 @@ namespace SmokingCessation.Infrastructure.SeedData
             SeedEntity<GroupComment>(context, context.GroupComments, "groupcomment.json");
             SeedEntity<ChatBox>(context, context.ChatBoxes, "chatbox.json");
             SeedEntity<Message>(context, context.Messages, "message.json");
+            SeedUserRoles(context);
         }
 
         private static void SeedEntity<T>(DatabaseContext context, DbSet<T> dbSet, string fileName) where T : class
@@ -43,6 +40,44 @@ namespace SmokingCessation.Infrastructure.SeedData
                     if (entities != null)
                     {
                         dbSet.AddRange(entities);
+                        context.SaveChanges();
+                    }
+                }
+            }
+        }
+
+        private static void SeedRoles(DatabaseContext context)
+        {
+            var dbSet = context.Set<IdentityRole<Guid>>();
+            if (!dbSet.Any())
+            {
+                var jsonPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "SeedData", "role.json");
+                if (File.Exists(jsonPath))
+                {
+                    var json = File.ReadAllText(jsonPath);
+                    var roles = JsonSerializer.Deserialize<List<IdentityRole<Guid>>>(json);
+                    if (roles != null)
+                    {
+                        dbSet.AddRange(roles);
+                        context.SaveChanges();
+                    }
+                }
+            }
+        }
+
+        private static void SeedUserRoles(DatabaseContext context)
+        {
+            var dbSet = context.Set<IdentityUserRole<Guid>>();
+            if (!dbSet.Any())
+            {
+                var jsonPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "SeedData", "userrole.json");
+                if (File.Exists(jsonPath))
+                {
+                    var json = File.ReadAllText(jsonPath);
+                    var userRoles = JsonSerializer.Deserialize<List<IdentityUserRole<Guid>>>(json);
+                    if (userRoles != null)
+                    {
+                        dbSet.AddRange(userRoles);
                         context.SaveChanges();
                     }
                 }

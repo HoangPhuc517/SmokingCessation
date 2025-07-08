@@ -10,7 +10,7 @@ namespace SmokingCessation.Domain
 		{
 			services.Configure<ConnectionStringOptions>(configuration.GetSection(ConnectionStringOptions.SectionName));
 
-
+			services.Configure<MailOptions>(configuration.GetSection(MailOptions.SectionName));
 			return services;
 		}
 	}

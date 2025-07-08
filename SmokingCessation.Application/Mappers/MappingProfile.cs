@@ -1,5 +1,7 @@
 ﻿using AutoMapper;
+using SmokingCessation.Application.Commands.Account;
 using SmokingCessation.Application.DTOs.BlogDTO;
+using SmokingCessation.Domain.AuthenDTO;
 using SmokingCessation.Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -15,6 +17,7 @@ namespace SmokingCessation.Application.Mappers
         public MappingProfile()
         {
             CreateMap<BlogPost, CreateBlogRequest>().ReverseMap();
+            CreateMap<User, RegisterRequest>().ReverseMap();
         }
     }
 }

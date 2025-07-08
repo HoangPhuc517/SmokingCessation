@@ -6,7 +6,6 @@
     "Email": "admin@example.com",
     "Password": "hashedpassword1",
     "AvatarUrl": null,
-    "Phone": "0123456789",
     "DOB": "1990-01-01T00:00:00",
     "Gender": "Male",
     "Bio": "System administrator.",
@@ -29,7 +28,8 @@
     "TwoFactorEnabled": false,
     "LockoutEnd": null,
     "LockoutEnabled": false,
-    "AccessFailedCount": 0
+    "AccessFailedCount": 0,
+    "Status": "Active"
   },
   {
     "Id": "c2b8d2e3-2345-5def-9b3c-23456789abcd",
@@ -38,7 +38,6 @@
     "Email": "jane.doe@example.com",
     "Password": "hashedpassword2",
     "AvatarUrl": null,
-    "Phone": "0987654321",
     "DOB": "1995-05-15T00:00:00",
     "Gender": "Female",
     "Bio": "Regular user.",
@@ -61,7 +60,8 @@
     "TwoFactorEnabled": false,
     "LockoutEnd": null,
     "LockoutEnabled": false,
-    "AccessFailedCount": 0
+    "AccessFailedCount": 0,
+    "Status": "Active"
   },
   {
     "Id": "e3f4a5b6-7890-4cde-8a2b-123456789abc",
@@ -70,7 +70,6 @@
     "Email": "john.smith@example.com",
     "Password": "hashedpassword3",
     "AvatarUrl": null,
-    "Phone": "0111222333",
     "DOB": "1988-03-22T00:00:00",
     "Gender": "Male",
     "Bio": "Fitness enthusiast.",
@@ -93,7 +92,8 @@
     "TwoFactorEnabled": false,
     "LockoutEnd": null,
     "LockoutEnabled": false,
-    "AccessFailedCount": 0
+    "AccessFailedCount": 0,
+    "Status": "Active"
   },
   {
     "Id": "f5a6b7c8-9012-4def-8b3c-23456789abcd",
@@ -102,7 +102,6 @@
     "Email": "alice.nguyen@example.com",
     "Password": "hashedpassword4",
     "AvatarUrl": null,
-    "Phone": "0222333444",
     "DOB": "1992-07-10T00:00:00",
     "Gender": "Female",
     "Bio": "Yoga teacher.",
@@ -125,7 +124,8 @@
     "TwoFactorEnabled": false,
     "LockoutEnd": null,
     "LockoutEnabled": false,
-    "AccessFailedCount": 0
+    "AccessFailedCount": 0,
+    "Status": "Active"
   },
   {
     "Id": "a7b8c9d0-1234-4cde-8a2b-123456789abc",
@@ -134,7 +134,6 @@
     "Email": "minh.tran@example.com",
     "Password": "hashedpassword5",
     "AvatarUrl": null,
-    "Phone": "0333444555",
     "DOB": "1998-12-05T00:00:00",
     "Gender": "Male",
     "Bio": "Student.",
@@ -157,6 +156,7 @@
     "TwoFactorEnabled": false,
     "LockoutEnd": null,
     "LockoutEnabled": false,
-    "AccessFailedCount": 0
+    "AccessFailedCount": 0,
+    "Status": "Active"
   }
 ]

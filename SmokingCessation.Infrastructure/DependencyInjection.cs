@@ -2,12 +2,14 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using SmokingCessation.Domain.Interfaces.Repositories;
+using SmokingCessation.Domain.Interfaces.Services;
 using SmokingCessation.Domain.Interfaces.UOW;
 using SmokingCessation.Domain.Options;
 using SmokingCessation.Infrastructure.Data;
 using SmokingCessation.Infrastructure.Externals.Notification;
 using SmokingCessation.Infrastructure.Hubs;
 using SmokingCessation.Infrastructure.Repositories;
+using SmokingCessation.Infrastructure.Services;
 
 namespace SmokingCessation.Infrastructure
 {
@@ -24,6 +26,11 @@ namespace SmokingCessation.Infrastructure
 			services.AddScoped<IUnitOfWork, UnitOfWork>();
 			services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 			services.AddScoped<INotificationSender, NotificationSender>();
+
+			services.AddScoped<IEmailService, EmailService>();
+			services.AddScoped<IJwtTokenService, JwtTokenService>();
+			services.AddScoped<IUserAgentService, UserArgentService>();
+			services.AddScoped<IUserContextService, UserContextService>();
 
 			return services;
 		}

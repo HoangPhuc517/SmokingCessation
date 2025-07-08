@@ -25,7 +25,7 @@ namespace SmokingCessation.Presentation
 	{
 		public static void AddConfig(this IServiceCollection services, IConfiguration configuration)
 		{
-			services.Configure<ConnectionStringOptions>(configuration.GetSection(ConnectionStringOptions.SectionName));
+			//services.Configure<ConnectionStringOptions>(configuration.GetSection(ConnectionStringOptions.SectionName));
 
 			services.AddApplicationDI()
 			   .AddInfrastructureDI()
