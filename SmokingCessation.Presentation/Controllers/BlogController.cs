@@ -44,6 +44,14 @@ namespace SmokingCessation.Presentation.Controllers
             return Ok(result);
         }
 
+        [HttpGet("user")]
+        public async Task<ActionResult<BasePaginatedList<BlogResponse>>> GetBlogsByUserId (Guid? id,[FromQuery] BaseInputPaging paging)
+        {
+            var query = new GetBlogByUserIdQuery(id, paging);
+            var result = await sender.Send(query);
+            return Ok(result);
+        }
+
         [HttpDelete("{id}")]
         public async Task<ActionResult<string>> DeleteBlog(Guid id)
         {
