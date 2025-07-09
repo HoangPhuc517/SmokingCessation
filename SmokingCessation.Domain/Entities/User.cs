@@ -14,6 +14,7 @@ namespace SmokingCessation.Domain.Entities
 		public DateTime DOB { get; set; }
 		public string Gender { get; set; }
 		public string? Bio { get; set; }
+		public string? MemberShipName { get; set; }
 		public int AvailablePlan { get; set; }
 		public bool IsVerify { get; set; }
 		public bool? SurveyCompleted { get; set; }

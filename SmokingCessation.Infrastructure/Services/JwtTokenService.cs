@@ -6,11 +6,12 @@ namespace SmokingCessation.Infrastructure.Services
 	{
 		private readonly IConfiguration _configuration;
 		private readonly UserManager<User> _userManager;
-
-		public JwtTokenService(IConfiguration configuration, UserManager<User> userManager)
+		private readonly IUnitOfWork _unitOfWork;
+		public JwtTokenService(IConfiguration configuration, UserManager<User> userManager, IUnitOfWork unitOfWork)
 		{
 			_configuration = configuration;
 			_userManager = userManager;
+			_unitOfWork = unitOfWork;
 		}
 		public async Task<string> GenerateJwtToken(User user)
 		{
@@ -25,6 +26,8 @@ namespace SmokingCessation.Infrastructure.Services
 				new Claim(ClaimTypes.Name, user.FirstName + " " + user.LastName),
 				new Claim("avatar", user.AvatarUrl ?? ""),
 				new Claim("availablePlan", user.AvailablePlan.ToString() ?? "0"),
+				new Claim("planName", user.MemberShipName ?? "false"),
+				new Claim("isSurvey", user.SurveyCompleted.ToString() ?? ""),
 				new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
 			};
 

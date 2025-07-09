@@ -127,5 +127,8 @@ namespace SmokingCessation.Infrastructure.Repositories
 		{
 			return await _context.Set<T>().Include(include).FirstOrDefaultAsync(param);
 		}
+
+		
+
 	}
 }
