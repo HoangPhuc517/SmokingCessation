@@ -19,3 +19,6 @@ global using Microsoft.AspNetCore.Http;
 global using SmokingCessation.Domain.Store;
 global using Microsoft.AspNetCore.Identity;
 global using SmokingCessation.Application.Commands.Account;
+global using SmokingCessation.Application.Commands.Feedback;
+global using SmokingCessation.Domain.DTOs.FeedbackDTO;
+global using System.Security.Claims;
