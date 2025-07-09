@@ -17,8 +17,10 @@ namespace SmokingCessation.Domain
             services.Configure<CloudinaryOptions>(configuration.GetSection(CloudinaryOptions.SectionName));
 
 			services.AddCloudinaryConfig(configuration);
+			services.Configure<FrontEndOptions>(configuration.GetSection(FrontEndOptions.SectionName));
+			services.Configure<PayOSOptions>(configuration.GetSection(PayOSOptions.SectionName));
 
-            return services;
+			return services;
             
         }
 
@@ -39,10 +41,6 @@ namespace SmokingCessation.Domain
             // Register Cloudinary instance and UploadFile service
             services.AddSingleton(cloudinary);
         }
-    }
-			services.Configure<FrontEndOptions>(configuration.GetSection(FrontEndOptions.SectionName));
-			services.Configure<PayOSOptions>(configuration.GetSection(PayOSOptions.SectionName));
-			return services;
-		}
+		
 	}
 }

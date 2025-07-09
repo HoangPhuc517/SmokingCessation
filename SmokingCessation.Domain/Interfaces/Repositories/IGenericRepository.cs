@@ -37,6 +37,6 @@ namespace SmokingCessation.Domain.Interfaces.Repositories
 		Task<IList<T>> SearchAsync(Expression<Func<T, bool>> filter);
 		Task<T?> FirstOrDefaultAsync(Expression<Func<T, bool>> param);
 		Task<T?> FindByAndInclude(Expression<Func<T, bool>> param, Expression<Func<T, object>> include);
-
+		
 	}
 }
