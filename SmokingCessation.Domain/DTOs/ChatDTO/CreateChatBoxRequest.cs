@@ -9,8 +9,6 @@ namespace SmokingCessation.Domain.DTOs.ChatDTO
 {
 	public class CreateChatBoxRequest
 	{
-		public ChatBoxStatus Status { get; set; }
-		public Guid UserId { get; set; }
 		public Guid CoachId { get; set; }
 	}
 }

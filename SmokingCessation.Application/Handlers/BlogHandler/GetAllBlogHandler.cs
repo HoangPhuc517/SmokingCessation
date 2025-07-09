@@ -37,6 +37,7 @@ namespace SmokingCessation.Application.Handlers.BlogHandler
                 query = query
                     .OrderByDescending(b => b.CreatedTime)
                     .ThenByDescending(b => b.LastUpdatedTime);
+                query = query.Include(b => b.User);
 
                 var paginatedBlogs = await _unitOfWork.GetRepository<BlogPost>()
                     .GetPagging(

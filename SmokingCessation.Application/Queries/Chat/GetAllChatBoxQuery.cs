@@ -2,12 +2,12 @@
 
 namespace SmokingCessation.Application.Queries.Chat
 {
-    public class GetAllChatBoxQuery : IRequest<List<ChatBoxResponse>>
+    public class GetAllChatBoxQuery : IRequest<BasePaginatedList<ChatBoxCustomResponse>>
     {
-        public Guid UserId { get; set; }
-        public GetAllChatBoxQuery(Guid userId)
+        public BaseInputPaging BaseInputPaging { get; set; }
+        public GetAllChatBoxQuery(BaseInputPaging baseInputPaging)
         {
-            UserId = userId;
+            BaseInputPaging = baseInputPaging;
         }
     }
 }

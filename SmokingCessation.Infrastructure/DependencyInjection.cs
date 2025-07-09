@@ -35,8 +35,9 @@ namespace SmokingCessation.Infrastructure
 			services.AddScoped<IJwtTokenService, JwtTokenService>();
 			services.AddScoped<IUserAgentService, UserArgentService>();
 			services.AddScoped<IUserContextService, UserContextService>();
+            services.AddScoped<IUploadImageService, UploadImageService>();
 
-			return services;
+            return services;
 		}
 	}
 }
