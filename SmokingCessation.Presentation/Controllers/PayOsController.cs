@@ -1,6 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using Net.payOS.Types;
+﻿using Net.payOS.Types;
 using SmokingCessation.Application.Commands.TransactionCommand;
 using SmokingCessation.Domain.DTOs.PayOsDTO;
 

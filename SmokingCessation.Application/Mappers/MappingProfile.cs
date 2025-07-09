@@ -1,12 +1,15 @@
 ﻿using AutoMapper;
 using SmokingCessation.Domain.DTOs.AuthenDTO;
+using SmokingCessation.Domain.DTOs.MemberShipPlanDTO;
+using SmokingCessation.Domain.DTOs.SubscriptionDTO;
 namespace SmokingCessation.Application.Mappers
 {
     public class MappingProfile : Profile
     {
         public MappingProfile()
         {
-            CreateMap<BlogPost, CreateBlogRequest>().ReverseMap();
+			CreateMap(typeof(BasePaginatedList<>), typeof(BasePaginatedList<>));
+			CreateMap<BlogPost, CreateBlogRequest>().ReverseMap();
             CreateMap<BlogPost, BlogResponse>().ReverseMap();
             CreateMap<BasePaginatedList<BlogPost>, BasePaginatedList<BlogResponse>>().ReverseMap();
             CreateMap<BlogComment, BlogCommentModel>().ReverseMap();
@@ -18,6 +21,11 @@ namespace SmokingCessation.Application.Mappers
             CreateMap<Message, CreateChatMessageRequest>().ReverseMap();
             CreateMap<BasePaginatedList<ChatBox>, BasePaginatedList<ChatBoxResponse>>().ReverseMap();
             CreateMap<User, RegisterRequest>().ReverseMap();
+            CreateMap<MembershipPlan, GetMembershipPlanDTO>().ReverseMap();
+
+            CreateMap<Subscription, GetSubscriptionDTO>()
+				.ForMember(dest => dest.PlanName, opt => opt.MapFrom(src => src.Plan.Name))
+				.ForMember(dest => dest.PlanType, opt => opt.MapFrom(src => src.Plan.Type));
         }
     }
 }
