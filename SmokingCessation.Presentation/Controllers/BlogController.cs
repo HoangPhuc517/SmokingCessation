@@ -12,7 +12,7 @@ namespace SmokingCessation.Presentation.Controllers
     {
 
         [HttpPost]
-        public async Task<ActionResult<string>> CreateBlog(CreateBlogRequest createBlogRequest)
+        public async Task<ActionResult<string>> CreateBlog([FromForm] CreateBlogRequest createBlogRequest)
         {
             var command = new CreateBlogCommand(createBlogRequest);
 
@@ -21,7 +21,7 @@ namespace SmokingCessation.Presentation.Controllers
         }
 
         [HttpPatch]
-        public async Task<ActionResult<BlogResponse>> UpdateBlog(UpdateBlogRequest updateBlogRequest)
+        public async Task<ActionResult<BlogResponse>> UpdateBlog([FromForm] UpdateBlogRequest updateBlogRequest)
         {
             var command = new UpdateBlogCommand(updateBlogRequest);
             var result = await sender.Send(command);
