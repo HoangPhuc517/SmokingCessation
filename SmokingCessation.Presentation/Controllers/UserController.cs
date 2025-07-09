@@ -34,5 +34,14 @@ namespace SmokingCessation.Presentation.Controllers
 
 			return await sender.Send(command);
 		}
+
+		[HttpPut]
+		[Route("update-profile")]
+		public async Task<ActionResult<string>> UpdateProfile([FromForm] UpdateProfileDTO request)
+		{
+			var command = new UpdateProfileCommand(request);
+
+			return await sender.Send(command);
+		}
 	}
 }
