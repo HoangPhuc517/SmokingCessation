@@ -16,7 +16,8 @@ namespace SmokingCessation.Presentation
 			services.ConfigureIdentity();
 			services.AddAuthenticationBearer(configuration);
 			services.AddCors();
-		}
+
+        }
 
 		public static void ConfigureIdentity(this IServiceCollection services)
 		{
@@ -179,5 +180,6 @@ namespace SmokingCessation.Presentation
 				});
 			});
 		}
-	}
+
+    }
 }

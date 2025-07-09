@@ -22,10 +22,10 @@ namespace SmokingCessation.Presentation.Controllers
             return Ok(response);
         }
 
-        [HttpGet("user/{Id}")]
-        public async Task<ActionResult<List<ChatBoxResponse>>> GetChatBoxesByUserId(Guid Id)
+        [HttpGet("usercurrent")]
+        public async Task<ActionResult<List<ChatBoxResponse>>> GetChatBoxesByUserId([FromQuery] BaseInputPaging paging)
         {
-            var query = new GetAllChatBoxQuery(Id);
+            var query = new GetAllChatBoxQuery(paging);
             var response = await sender.Send(query);
             return Ok(response);
         }
@@ -35,6 +35,14 @@ namespace SmokingCessation.Presentation.Controllers
         {
             var command = new CreateChatMessageCommand(sendMessageRequest);
             var response = await sender.Send(command);
+            return Ok(response);
+        }
+
+        [HttpGet("{id}/message")]
+        public async Task<ActionResult<BasePaginatedList<ChatMessageResponse>>> GetMessagesByChatBoxId(Guid id, [FromQuery] BaseInputPaging paging)
+        {
+            var query = new GetAllMessageByChatIdQuery(id, paging);
+            var response = await sender.Send(query);
             return Ok(response);
         }
     }

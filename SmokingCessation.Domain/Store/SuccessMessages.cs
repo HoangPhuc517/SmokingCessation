@@ -1,27 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace SmokingCessation.Domain.Store
+﻿namespace SmokingCessation.Domain.Store
 {
-	public static class SuccessMessages
-	{
-		public const string SuccessMessageTaskCompleted = "Thành công";
-		public const string SuccessMessageLogin = "Đăng nhập thành công.";
-		public const string SuccessMessageRegister = "Tài khoản đã được tạo.";
-		public const string SuccessMessageConfirmEmail = "Email đã được xác thực.";
-		public const string SuccessMessageCreate = "Tạo thành công.";
-		public const string SuccessMessageResetPassword = "Mật khẩu của bạn đã đổi thành công";
-		public const string SuccessMessagePasswordResetLinkSent = "Đường dẫn thay mật khẩu đã được gửi vào email của bạn.";
-
+    public static class SuccessMessages
+    {
+        public const string SuccessMessageTaskCompleted = "Success";
+        public const string SuccessMessageLogin = "Login successful.";
+        public const string SuccessMessageRegister = "Account has been created.";
+        public const string SuccessMessageConfirmEmail = "Email has been verified.";
+        public const string SuccessMessageCreate = "Creation successful.";
+        public const string SuccessMessageResetPassword = "Your password has been changed successfully.";
+        public const string SuccessMessagePasswordResetLinkSent = "A password reset link has been sent to your email.";
 
         #region Object message
-        public const string SuccessMessageObjectCreated = "Đối tượng đã được tạo thành công.";
-        public const string SuccessMessageObjectUpdated = "Đối tượng đã được cập nhật thành công.";
-        public const string SuccessMessageObjectDeleted = "Đối tượng đã được xóa thành công.";
-        public const string SuccessMessageObjectRetrieved = "Đối tượng đã được lấy thành công.";
+        public const string SuccessMessageObjectCreated = "The object has been created successfully.";
+        public const string SuccessMessageObjectUpdated = "The object has been updated successfully.";
+        public const string SuccessMessageObjectDeleted = "The object has been deleted successfully.";
+        public const string SuccessMessageObjectRetrieved = "The object has been retrieved successfully.";
         #endregion
     }
 }
