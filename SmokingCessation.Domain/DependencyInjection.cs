@@ -40,4 +40,9 @@ namespace SmokingCessation.Domain
             services.AddSingleton(cloudinary);
         }
     }
+			services.Configure<FrontEndOptions>(configuration.GetSection(FrontEndOptions.SectionName));
+			services.Configure<PayOSOptions>(configuration.GetSection(PayOSOptions.SectionName));
+			return services;
+		}
+	}
 }
