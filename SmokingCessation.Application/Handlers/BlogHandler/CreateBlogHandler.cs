@@ -6,11 +6,15 @@ namespace SmokingCessation.Application.Handlers.BlogHandler
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
+        private readonly IUserContextService _userContextService;
+        private readonly IUploadImageService _uploadImageService;
 
-        public CreateBlogHandler(IUnitOfWork unitOfWork, IMapper mapper)
+        public CreateBlogHandler(IUnitOfWork unitOfWork, IMapper mapper, IUserContextService userContextService, IUploadImageService uploadImageService)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
+            _userContextService = userContextService;
+            _uploadImageService = uploadImageService;
         }
         public async Task<string> Handle(CreateBlogCommand request, CancellationToken cancellationToken)
         {
@@ -18,7 +22,15 @@ namespace SmokingCessation.Application.Handlers.BlogHandler
             try
             {
                 var blog = _mapper.Map<BlogPost>(request.CreateBlogRequest);
-                blog.CreatedBy = request.CreateBlogRequest.UserId.ToString(); // CurrentUserID
+                blog.UserId = _userContextService.GetUserId();
+                blog.CreatedBy = blog.UserId.ToString();
+
+
+                if (request.CreateBlogRequest.Image != null)
+                {
+                    var imageUrl = await _uploadImageService.UploadImageAsync(request.CreateBlogRequest.Image);
+                    blog.Image = imageUrl;
+                }
 
                 if (blog == null) throw new BaseException(StatusCodes.Status400BadRequest, ErrorMessages.ErrorMessageObjectNull);
 

@@ -18,7 +18,7 @@ namespace SmokingCessation.Application.Handlers.BlogHandler
             {
                 var blog = await _unitOfWork.GetRepository<BlogPost>()
                                       .FindByAndInclude(param: _ => _.Id == request.Id,
-                                                        include: _ => _.BlogComments);
+                                                        include: _ => _.User);
 
                 if (blog == null) throw new BaseException(StatusCodes.Status404NotFound, ErrorMessages.ErrorMessageNotFound);
                 return _mapper.Map<BlogResponse>(blog);
