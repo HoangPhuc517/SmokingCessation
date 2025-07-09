@@ -2,6 +2,8 @@
 using SmokingCessation.Domain.Base;
 using SmokingCessation.Domain.DTOs.AuthenDTO;
 using SmokingCessation.Domain.DTOs.CommentDTO;
+using SmokingCessation.Domain.DTOs.MemberShipPlanDTO;
+using SmokingCessation.Domain.DTOs.SubscriptionDTO;
 namespace SmokingCessation.Application.Mappers
 {
     public class MappingProfile : Profile
@@ -12,6 +14,9 @@ namespace SmokingCessation.Application.Mappers
             CreateMap<BlogPost, BlogResponse>()
                 .ForMember(dest => dest.Author, opt => opt.MapFrom(src => src.User.FirstName + " " + src.User.LastName))
                 .ReverseMap();
+			CreateMap(typeof(BasePaginatedList<>), typeof(BasePaginatedList<>));
+			CreateMap<BlogPost, CreateBlogRequest>().ReverseMap();
+            CreateMap<BlogPost, BlogResponse>().ReverseMap();
             CreateMap<BasePaginatedList<BlogPost>, BasePaginatedList<BlogResponse>>().ReverseMap();
             CreateMap<BlogComment, BlogCommentModel>().ReverseMap();
             CreateMap<ChatBox, CreateChatBoxRequest>().ReverseMap();
@@ -33,6 +38,11 @@ namespace SmokingCessation.Application.Mappers
                 .ForMember(dest => dest.Image, opt => opt.MapFrom(src => src.User.AvatarUrl))
                 .ReverseMap();
             CreateMap<BasePaginatedList<BlogComment>, BasePaginatedList<CommentResponse>>().ReverseMap();
+            CreateMap<MembershipPlan, GetMembershipPlanDTO>().ReverseMap();
+
+            CreateMap<Subscription, GetSubscriptionDTO>()
+				.ForMember(dest => dest.PlanName, opt => opt.MapFrom(src => src.Plan.Name))
+				.ForMember(dest => dest.PlanType, opt => opt.MapFrom(src => src.Plan.Type));
         }
     }
 }
