@@ -31,7 +31,12 @@ namespace SmokingCessation.Application.Handlers.ChatHandler
 
                 var result = _mapper.Map<ChatMessageResponse>(chatMessage);
 
-                await _chatSender.SendMessageToUserAsync(chatMessage.SenderId, result);
+                var chatBox = await _unitOfWork.GetRepository<ChatBox>()
+                                               .GetByIdAsync(chatMessage.ChatBoxId);
+
+                var userReceiver = chatMessage.SenderId == chatBox?.UserId ? chatBox.CoachId : chatBox?.UserId;
+
+                await _chatSender.SendMessageToUserAsync(userReceiver.Value, result);
 
                 return result;
 
