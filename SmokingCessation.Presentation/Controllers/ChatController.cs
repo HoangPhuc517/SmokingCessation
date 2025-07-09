@@ -23,7 +23,7 @@ namespace SmokingCessation.Presentation.Controllers
         }
 
         [HttpGet("usercurrent")]
-        public async Task<ActionResult<List<ChatBoxResponse>>> GetChatBoxesByUserId([FromQuery] BaseInputPaging paging)
+        public async Task<ActionResult<BasePaginatedList<ChatBoxResponse>>> GetChatBoxesByUserId([FromQuery] BaseInputPaging paging)
         {
             var query = new GetAllChatBoxQuery(paging);
             var response = await sender.Send(query);
