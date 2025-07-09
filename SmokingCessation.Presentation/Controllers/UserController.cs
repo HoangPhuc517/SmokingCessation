@@ -1,4 +1,6 @@
 ﻿
+using SmokingCessation.Domain.DTOs.AccountDTO;
+
 namespace SmokingCessation.Presentation.Controllers
 {
 	[Route("api/user")]
@@ -12,6 +14,25 @@ namespace SmokingCessation.Presentation.Controllers
 
 			var result = await sender.Send(query);
 			return Ok(result);
+		}
+
+		[HttpGet]
+		[Route("get-coaches")]
+		public async Task<ActionResult<BasePaginatedList<GetCoachDTO>>> GetAllCoaches(int PageSize = 1, int PageNumber = 10)
+		{
+			var command = new GetAllCoachQuery(PageSize, PageNumber);
+
+			return await sender.Send(command);
+		}
+
+
+		[HttpGet]
+		[Route("get-coach/{coachId}")]
+		public async Task<ActionResult<GetCoachByIdDTO>> GetCoachById(Guid coachId)
+		{
+			var command = new GetCoachByIdQuery(coachId);
+
+			return await sender.Send(command);
 		}
 	}
 }

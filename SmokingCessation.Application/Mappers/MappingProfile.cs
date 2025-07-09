@@ -1,9 +1,11 @@
 ﻿using AutoMapper;
 using SmokingCessation.Domain.Base;
+using SmokingCessation.Domain.DTOs.AccountDTO;
 using SmokingCessation.Domain.DTOs.AuthenDTO;
 using SmokingCessation.Domain.DTOs.CommentDTO;
 using SmokingCessation.Domain.DTOs.MemberShipPlanDTO;
 using SmokingCessation.Domain.DTOs.SubscriptionDTO;
+using SmokingCessation.Domain.Enums;
 namespace SmokingCessation.Application.Mappers
 {
     public class MappingProfile : Profile
@@ -43,6 +45,23 @@ namespace SmokingCessation.Application.Mappers
             CreateMap<Subscription, GetSubscriptionDTO>()
 				.ForMember(dest => dest.PlanName, opt => opt.MapFrom(src => src.Plan.Name))
 				.ForMember(dest => dest.PlanType, opt => opt.MapFrom(src => src.Plan.Type));
-        }
+
+            CreateMap<User, GetCoachDTO>()
+                .ForMember(dest => dest.FullName, opt => opt.MapFrom(src => src.FirstName + " " + src.LastName))
+                .ForMember(dest => dest.TotalBlogPosts, opt => opt.MapFrom(src => src.BlogPosts.Count));
+
+
+            CreateMap<User, GetCoachByIdDTO>()
+				.ForMember(dest => dest.FullName, opt => opt.MapFrom(src => src.FirstName + " " + src.LastName))
+				.ForMember(dest => dest.TotalBlogPosts, opt => opt.MapFrom(src => src.BlogPosts.Count))
+				.ForMember(dest => dest.TotalGroupPosts, opt => opt.MapFrom(src => src.GroupPosts.Count))
+				.ForMember(dest => dest.TotalGroups, opt => opt.MapFrom(src => src.GroupMembers.Where(gm => gm.Role == GroupRoles.Owner.ToString()).Count()))
+				.ForMember(dest => dest.BlogPosts, opt => opt.MapFrom(src => src.BlogPosts))
+				.ForMember(dest => dest.Groups, opt => opt.MapFrom(src => src.GroupMembers.Where(gm => gm.Role == GroupRoles.Owner.ToString()).Select(gm => gm.Group)));
+
+            CreateMap<BlogPost, BlogPostsDTO>().ReverseMap();
+            CreateMap<Group ,GroupDTO>().ReverseMap();
+
+		}
     }
 }
