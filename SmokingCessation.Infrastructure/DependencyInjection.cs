@@ -35,6 +35,7 @@ namespace SmokingCessation.Infrastructure
 			services.AddScoped<IJwtTokenService, JwtTokenService>();
 			services.AddScoped<IUserAgentService, UserArgentService>();
 			services.AddScoped<IUserContextService, UserContextService>();
+            services.AddScoped<IUploadImageService, UploadImageService>();
 			services.AddScoped<IPayOSService, PayOSService>();
 
 
@@ -50,7 +51,7 @@ namespace SmokingCessation.Infrastructure
 				return new PayOS(settings.ClientId, settings.ApiKey, settings.ChecksumKey);
 			});
 
-			return services;
+            return services;
 		}
 	}
 }
