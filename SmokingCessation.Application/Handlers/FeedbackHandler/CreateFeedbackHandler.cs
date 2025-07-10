@@ -1,5 +1,5 @@
 ﻿
-namespace SmokingCessation.Application.Handlers.Feedback
+namespace SmokingCessation.Application.Handlers.FeedbackHandler
 {
     public class CreateFeedbackHandler : IRequestHandler<CreateFeedbackCommand, FeedbackResponse>
     {
