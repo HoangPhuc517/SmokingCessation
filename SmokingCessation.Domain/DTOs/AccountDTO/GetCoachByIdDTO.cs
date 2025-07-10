@@ -9,6 +9,7 @@
 		public string PhoneNumber { get; set; }
 		public DateTime DOB { get; set; }
 		public string Gender { get; set; }
+		public string? Bio { get; set; }
 		public DateTimeOffset CreatedTime { get; set; }
 		public int TotalBlogPosts { get; set; } = 0;
 		public int TotalGroupPosts { get; set; } = 0;

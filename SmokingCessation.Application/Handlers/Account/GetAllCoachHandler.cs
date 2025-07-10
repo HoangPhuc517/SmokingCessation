@@ -19,8 +19,9 @@ namespace SmokingCessation.Application.Handlers.Account
 
 		public async Task<BasePaginatedList<GetCoachDTO>> Handle(GetAllCoachQuery request, CancellationToken cancellationToken)
 		{
+
 			var usersWithBlogPosts = await _unitOfWork.GetRepository<User>()
-				.Entities.Where(u => u.Status == Status.Active.ToString())
+				.Entities.Where(u => u.Status == Status.Active.ToString() && u.FirstName.Contains(request.SearchTerm)  || u.LastName.Contains(request.SearchTerm))
 				.Include(u => u.BlogPosts)
 				.ToListAsync();
 

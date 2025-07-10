@@ -1,43 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
+﻿using SmokingCessation.Domain.Enums;
+using SmokingCessation.Domain.Enums.UserEnums;
+using SmokingCessation.Domain.Enums.UserSortField;
 namespace SmokingCessation.Domain.Specifications
 {
-	public class UserSpecifications
+	public class UserSpecifications 
 	{
-		private const int MaxPageSize = 70;
-		private int _pageSize = 10;
-		private string _search = "";
+		public string? Search { get; set; }
 
-		/// <summary>
-		/// Trang hiện tại (mặc định là 1)
-		/// </summary>
+		public UserFieldEnum? SortField { get; set; }
+
+		public SortEnum? Sort { get; set; }
+
+		public UserStatus? Status { get; set; }
+
 		public int PageIndex { get; set; } = 1;
 
-		/// <summary>
-		/// Số item mỗi trang (tối đa 70)
-		/// </summary>
-		public int PageSize
-		{
-			get => _pageSize;
-			set => _pageSize = (value > MaxPageSize) ? MaxPageSize : value;
-		}
-
-		/// <summary>
-		/// Sắp xếp theo trường (ví dụ: "priceAsc", "nameDesc")
-		/// </summary>
-		public string? Sort { get; set; }
-
-		/// <summary>
-		/// Tìm kiếm (không phân biệt hoa thường)
-		/// </summary>
-		public string? Search
-		{
-			get => _search;
-			set => _search = value?.ToLower() ?? "";
-		}
+		public int PageSize { get; set; } = 10;
 	}
 }

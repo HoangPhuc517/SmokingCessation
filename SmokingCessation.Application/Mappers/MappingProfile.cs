@@ -91,6 +91,13 @@ namespace SmokingCessation.Application.Mappers
 
             CreateMap<BlogPost, BlogPostsDTO>().ReverseMap();
             CreateMap<Group ,GroupDTO>().ReverseMap();
+            CreateMap<SmokingProfile ,SmokingProfileDTO>().ReverseMap();
+
+
+
+            CreateMap<User, UserDTO>()
+                .ForMember(dest => dest.SmokingProfile, opt => opt.MapFrom(src => src.SmokingProfile))
+                .ReverseMap();
 
 		}
     }

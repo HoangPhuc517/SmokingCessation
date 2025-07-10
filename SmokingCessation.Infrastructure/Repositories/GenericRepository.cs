@@ -3,6 +3,7 @@
 
 
 using Microsoft.EntityFrameworkCore;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace SmokingCessation.Infrastructure.Repositories
 {
@@ -146,6 +147,7 @@ namespace SmokingCessation.Infrastructure.Repositories
 			return await query.FirstOrDefaultAsync();
 		}
 		public async Task<BasePaginatedList<T>> GetPaginationWithIncludesAsync(
+			 string? keyword = null,
 			Expression<Func<T, bool>>? predicate = null,
 			Func<IQueryable<T>, IQueryable<T>>? includes = null,
 			int pageIndex = 1,
@@ -155,7 +157,35 @@ namespace SmokingCessation.Infrastructure.Repositories
 		)
 		{
 			IQueryable<T> query = _dbSet;
-			
+
+			if (!string.IsNullOrWhiteSpace(keyword))
+			{
+				var parameter = Expression.Parameter(typeof(T), "x");
+
+				var properties = typeof(T).GetProperties()
+					.Where(p => p.PropertyType == typeof(string));
+
+				Expression? combined = null;
+
+				foreach (var prop in properties)
+				{
+					var propertyAccess = Expression.Property(parameter, prop);
+					var nullCheck = Expression.NotEqual(propertyAccess, Expression.Constant(null));
+					var containsMethod = typeof(string).GetMethod(nameof(string.Contains), new[] { typeof(string) })!;
+					var keywordExpr = Expression.Constant(keyword);
+					var containsExpr = Expression.Call(propertyAccess, containsMethod, keywordExpr);
+					var finalExpr = Expression.AndAlso(nullCheck, containsExpr);
+
+					combined = combined == null ? finalExpr : Expression.OrElse(combined, finalExpr);
+				}
+
+				if (combined != null)
+				{
+					var lambda = Expression.Lambda<Func<T, bool>>(combined, parameter);
+					query = query.Where(lambda);
+				}
+			}
+
 			if (predicate != null)
 				query = query.Where(predicate);
 			

@@ -1,7 +1,7 @@
 ﻿
 namespace SmokingCessation.Domain.Specifications
 {
-    public class FeedbackSpecification
+	public class FeedbackSpecification
     {
         private const int MaxPageSize = 70;
         private int _pageSize = 10;
