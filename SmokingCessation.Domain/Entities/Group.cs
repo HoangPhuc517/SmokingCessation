@@ -1,15 +1,13 @@
 using SmokingCessation.Domain.Base;
-using System;
-using System.Collections.Generic;
 
 namespace SmokingCessation.Domain.Entities
 {
-    public class Group : BaseEntity
+	public class Group : BaseEntity
     {
         public string Name { get; set; }
         public string? Description { get; set; }
-        public DateTime CreatedAt { get; set; }
-        public int TotalMembers { get; set; }
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public int TotalMembers { get; set; } = 0;
         public bool IsPublic { get; set; }
         public Guid CreateBy { get; set; }
 
