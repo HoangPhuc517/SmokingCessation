@@ -23,7 +23,10 @@ namespace SmokingCessation.Application.Mappers
             CreateMap<BasePaginatedList<ChatBox>, BasePaginatedList<ChatBoxResponse>>().ReverseMap();
             CreateMap<User, RegisterRequest>().ReverseMap();
             CreateMap<Feedback, CreateFeedbackDto>().ReverseMap();
-            CreateMap<Feedback, FeedbackResponse>().ForMember(dest => dest.Fullname, opt => opt.MapFrom(src => src.User
+            CreateMap<Feedback, FeedbackResponse>()
+                .ForMember(dest => dest.AvatarUrl, opt => opt.MapFrom(src => src.User
+            .AvatarUrl))
+                .ForMember(dest => dest.Fullname, opt => opt.MapFrom(src => src.User
             .FirstName)).ReverseMap();
             CreateMap<BasePaginatedList<Feedback>, BasePaginatedList<FeedbackResponse>>().ReverseMap();
             CreateMap<BasePaginatedList<Message>, BasePaginatedList<ChatMessageResponse>>().ReverseMap();
