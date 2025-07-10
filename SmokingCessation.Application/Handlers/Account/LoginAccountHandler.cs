@@ -4,7 +4,7 @@ using SmokingCessation.Application.Commands.Account;
 using SmokingCessation.Domain.Base;
 using SmokingCessation.Domain.DTOs.AuthenDTO;
 using SmokingCessation.Domain.Entities;
-using SmokingCessation.Domain.Enums;
+using SmokingCessation.Domain.Enums.UserEnums;
 using SmokingCessation.Domain.Interfaces.Services;
 using SmokingCessation.Domain.Store;
 using System.Net;

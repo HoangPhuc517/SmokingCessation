@@ -41,6 +41,7 @@ namespace SmokingCessation.Domain.Interfaces.Repositories
 		Task<T> FirstOrDefaultWithIncludesAsync(Expression<Func<T, bool>> predicate, Func<IQueryable<T>, IQueryable<T>>? includes = null);
 		
 		Task<BasePaginatedList<T>> GetPaginationWithIncludesAsync(
+			string? keyword = null,
 			Expression<Func<T, bool>>? predicate = null,
 			Func<IQueryable<T>, IQueryable<T>>? includes = null,
 			int pageIndex = 1,

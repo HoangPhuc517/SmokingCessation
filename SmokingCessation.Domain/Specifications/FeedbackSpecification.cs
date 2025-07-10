@@ -1,12 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace SmokingCessation.Domain.Specifications
+﻿namespace SmokingCessation.Domain.Specifications
 {
-    public class FeedbackSpecification
+	public class FeedbackSpecification
     {
         private const int MaxPageSize = 70;
         private int _pageSize = 10;
