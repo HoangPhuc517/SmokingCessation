@@ -2,6 +2,8 @@
 
 
 
+using Microsoft.EntityFrameworkCore;
+
 namespace SmokingCessation.Infrastructure.Repositories
 {
 	public class GenericRepository<T> : IGenericRepository<T> where T : class
@@ -128,7 +130,53 @@ namespace SmokingCessation.Infrastructure.Repositories
 			return await _context.Set<T>().Include(include).FirstOrDefaultAsync(param);
 		}
 
-		
+		public async Task<T> FirstOrDefaultWithIncludesAsync(
+		   Expression<Func<T, bool>> predicate,
+		   Func<IQueryable<T>, IQueryable<T>>? includes = null
+	   )
+		{
+			IQueryable<T> query = _dbSet;
+			query = query.Where(predicate);
+			
+			if (includes != null)
+			{
+				query = includes(query);
+			}
+			
+			return await query.FirstOrDefaultAsync();
+		}
+		public async Task<BasePaginatedList<T>> GetPaginationWithIncludesAsync(
+			Expression<Func<T, bool>>? predicate = null,
+			Func<IQueryable<T>, IQueryable<T>>? includes = null,
+			int pageIndex = 1,
+			int pageSize = 10,
+			Expression<Func<T, object>>? orderBy = null,
+			bool isDescending = false
+		)
+		{
+			IQueryable<T> query = _dbSet;
+			
+			if (predicate != null)
+				query = query.Where(predicate);
+			
+			if (includes != null)
+				query = includes(query);
+			
+			var totalCount = await query.CountAsync();
+			
+			if (orderBy != null)
+			{
+				query = isDescending ? query.OrderByDescending(orderBy) : query.OrderBy(orderBy);
+			}
+			
+			var skip = (pageIndex - 1) * pageSize;
+			var items = await query
+				.Skip(skip)
+				.Take(pageSize)
+				.ToListAsync();
+
+			return new BasePaginatedList<T>(items, totalCount, pageIndex, pageSize);
+		}
 
 	}
 }

@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
+﻿
 namespace SmokingCessation.Domain.Specifications
 {
     public class FeedbackSpecification
@@ -30,14 +25,5 @@ namespace SmokingCessation.Domain.Specifications
         /// Sắp xếp theo trường (ví dụ: "ratingasc", "ratingdesc")
         /// </summary>
         public string? Sort { get; set; }
-
-        /// <summary>
-        /// Tìm kiếm (không phân biệt hoa thường)
-        /// </summary>
-        public string? Search
-        {
-            get => _search;
-            set => _search = value?.ToLower() ?? "";
-        }
     }
 }
