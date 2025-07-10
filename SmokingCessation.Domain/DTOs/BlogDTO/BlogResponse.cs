@@ -14,7 +14,8 @@ namespace SmokingCessation.Domain.DTOs.BlogDTO
 		public string Title { get; set; }
 		public string Content { get; set; }
 		public string? Image { get; set; }
-		public int CommentsCount { get; set; }
+        public string? AvatarUrl { get; set; }
+        public int CommentsCount { get; set; }
 		public Guid UserId { get; set; }
         public string Author { get; set; }
     }

@@ -30,6 +30,13 @@ namespace SmokingCessation.Application.Handlers.CommentHandler
                 comment.UpdateIsDeleted(true, _userContextService.GetUserId().ToString());
 
                 _unitOfWork.GetRepository<BlogComment>().Update(comment);
+
+                var blog = await _unitOfWork.GetRepository<BlogPost>()
+                                         .Entities
+                                         .FirstOrDefaultAsync(b => b.Id == comment.PostId);
+                blog.CommentsCount--;
+                _unitOfWork.GetRepository<BlogPost>().Update(blog);
+
                 await _unitOfWork.SaveAsync();
                 _unitOfWork.CommitTransaction();
                 return SuccessMessages.SuccessMessageObjectDeleted;
