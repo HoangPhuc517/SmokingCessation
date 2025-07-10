@@ -34,6 +34,10 @@ namespace SmokingCessation.Application.Handlers.CommentHandler
                     PostId = request.CreateCommentRequest.PostId,
                 };
                 await _unitOfWork.GetRepository<BlogComment>().InsertAsync(comment);
+
+                var blogPost = await _unitOfWork.GetRepository<BlogPost>().GetByIdAsync(request.CreateCommentRequest.PostId);
+                blogPost.CommentsCount++;
+                _unitOfWork.GetRepository<BlogPost>().Update(blogPost);
                 await _unitOfWork.SaveAsync();
                 _unitOfWork.CommitTransaction();
                 return comment.Id.ToString();

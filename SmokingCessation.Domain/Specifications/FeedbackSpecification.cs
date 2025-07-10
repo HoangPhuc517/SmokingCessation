@@ -1,4 +1,5 @@
-﻿namespace SmokingCessation.Domain.Specifications
+﻿
+namespace SmokingCessation.Domain.Specifications
 {
 	public class FeedbackSpecification
     {
@@ -24,14 +25,5 @@
         /// Sắp xếp theo trường (ví dụ: "ratingasc", "ratingdesc")
         /// </summary>
         public string? Sort { get; set; }
-
-        /// <summary>
-        /// Tìm kiếm (không phân biệt hoa thường)
-        /// </summary>
-        public string? Search
-        {
-            get => _search;
-            set => _search = value?.ToLower() ?? "";
-        }
     }
 }

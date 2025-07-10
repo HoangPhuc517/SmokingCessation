@@ -1,7 +1,7 @@
 ﻿
 using SmokingCessation.Application.Queries.Feedback;
 
-namespace SmokingCessation.Application.Handlers.Feedback
+namespace SmokingCessation.Application.Handlers.FeedbackHandler
 {
     public class GetAllFeedbackHandler : IRequestHandler<GetAllFeedbackQuery, BasePaginatedList<FeedbackResponse>>
     {
@@ -14,11 +14,10 @@ namespace SmokingCessation.Application.Handlers.Feedback
         }
         public async Task<BasePaginatedList<FeedbackResponse>> Handle(GetAllFeedbackQuery request, CancellationToken cancellationToken)
         {
-            var repo = _unitOfWork.GetRepository<Domain.Entities.Feedback>();
+            var repo = _unitOfWork.GetRepository<Feedback>();
             var query = repo.Entities
                 .Include(c => c.User)
                 .Where(c => !c.DeletedTime.HasValue);
-
             // ✳️ Sắp xếp theo tham số "Sort"
             if (!string.IsNullOrWhiteSpace(request.SpecParams.Sort))
             {

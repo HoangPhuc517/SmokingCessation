@@ -4,6 +4,7 @@ using SmokingCessation.Domain.DTOs.AccountDTO;
 using SmokingCessation.Domain.DTOs.AuthenDTO;
 using SmokingCessation.Domain.DTOs.CommentDTO;
 using SmokingCessation.Domain.DTOs.MemberShipPlanDTO;
+using SmokingCessation.Domain.DTOs.QuitPlanceDTO;
 using SmokingCessation.Domain.DTOs.SubscriptionDTO;
 using SmokingCessation.Domain.Enums;
 namespace SmokingCessation.Application.Mappers
@@ -15,10 +16,10 @@ namespace SmokingCessation.Application.Mappers
             CreateMap<BlogPost, CreateBlogRequest>().ReverseMap();
             CreateMap<BlogPost, BlogResponse>()
                 .ForMember(dest => dest.Author, opt => opt.MapFrom(src => src.User.FirstName + " " + src.User.LastName))
+                .ForMember(dest => dest.AvatarUrl, opt => opt.MapFrom(src => src.User.AvatarUrl))
                 .ReverseMap();
 			CreateMap(typeof(BasePaginatedList<>), typeof(BasePaginatedList<>));
 			CreateMap<BlogPost, CreateBlogRequest>().ReverseMap();
-            CreateMap<BlogPost, BlogResponse>().ReverseMap();
             CreateMap<BasePaginatedList<BlogPost>, BasePaginatedList<BlogResponse>>().ReverseMap();
             CreateMap<BlogComment, BlogCommentModel>().ReverseMap();
             CreateMap<ChatBox, CreateChatBoxRequest>().ReverseMap();
@@ -30,7 +31,10 @@ namespace SmokingCessation.Application.Mappers
             CreateMap<BasePaginatedList<ChatBox>, BasePaginatedList<ChatBoxResponse>>().ReverseMap();
             CreateMap<User, RegisterRequest>().ReverseMap();
             CreateMap<Feedback, CreateFeedbackDto>().ReverseMap();
-            CreateMap<Feedback, FeedbackResponse>().ForMember(dest => dest.Fullname, opt => opt.MapFrom(src => src.User
+            CreateMap<Feedback, FeedbackResponse>()
+                .ForMember(dest => dest.AvatarUrl, opt => opt.MapFrom(src => src.User
+            .AvatarUrl))
+                .ForMember(dest => dest.Fullname, opt => opt.MapFrom(src => src.User
             .FirstName)).ReverseMap();
             CreateMap<BasePaginatedList<Feedback>, BasePaginatedList<FeedbackResponse>>().ReverseMap();
             CreateMap<BasePaginatedList<Message>, BasePaginatedList<ChatMessageResponse>>().ReverseMap();
@@ -45,6 +49,32 @@ namespace SmokingCessation.Application.Mappers
             CreateMap<Subscription, GetSubscriptionDTO>()
 				.ForMember(dest => dest.PlanName, opt => opt.MapFrom(src => src.Plan.Name))
 				.ForMember(dest => dest.PlanType, opt => opt.MapFrom(src => src.Plan.Type));
+
+            CreateMap<QuitPlan, CreateQuitPlanceRequest>()
+                .ForMember(dest => dest.QuitPlanPhrases, opt => opt.MapFrom(src => src.QuitPlanPhrases))
+                .ReverseMap();
+            CreateMap<QuitPlanPhrase, CreateQuitPlanPhraseRequest>().ReverseMap();
+
+            CreateMap<QuitPlan, QuitPlanResponse>()
+                .ForMember(dest => dest.PhraseCount, opt => opt.MapFrom(src => src.QuitPlanPhrases.Count))
+                .ReverseMap();
+            CreateMap<BasePaginatedList<QuitPlan>, BasePaginatedList<QuitPlanResponse>>()
+                .ReverseMap();
+
+            CreateMap<QuitPlanPhrase, QuitPlanPhraseResponse>().ReverseMap();
+            CreateMap<BasePaginatedList<QuitPlanPhrase>, BasePaginatedList<QuitPlanPhraseResponse>>()
+                .ReverseMap();
+
+            CreateMap<QuitPlan, QuitPlanDetailResponse>()
+                .ForMember(dest => dest.PhraseCount, opt => opt.MapFrom(src => src.QuitPlanPhrases.Count))
+                .ForMember(dest => dest.QuitPlanPhrases, opt => opt.MapFrom(src => src.QuitPlanPhrases.OrderBy(m => m.PhaseNumber)))
+                .ReverseMap();
+
+            CreateMap<UpdateQuitPlanceRequest, QuitPlan>()
+                .ReverseMap();
+            CreateMap<UpdateQuitPlancePhraseRequest, QuitPlanPhrase>().ReverseMap();
+            CreateMap<CreatePharaseByPlanIdRequest, QuitPlanPhrase>()
+                .ReverseMap();
 
             CreateMap<User, GetCoachDTO>()
                 .ForMember(dest => dest.FullName, opt => opt.MapFrom(src => src.FirstName + " " + src.LastName))
