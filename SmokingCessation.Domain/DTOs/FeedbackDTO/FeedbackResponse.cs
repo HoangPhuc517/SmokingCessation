@@ -14,6 +14,8 @@ namespace SmokingCessation.Domain.DTOs.FeedbackDTO
         public string? Comment { get; set; }
         public Guid UserId { get; set; }
         public string Fullname { get; set; }
+        public string AvatarUrl { get; set; }
+        public DateTimeOffset CreatedTime { get; set; }
     }
     public class CreateFeedbackDto
     {
