@@ -16,7 +16,11 @@ namespace SmokingCessation.Application.Handlers.BlogHandler
         {
             try
             {
-                var query = _unitOfWork.GetRepository<BlogPost>().Entities;
+                var query = _unitOfWork.GetRepository<BlogPost>()
+                                       .Entities
+                                       .Include(x => x.User)
+                                       .Where(b => !b.DeletedTime.HasValue) // Exclude deleted blogs by default
+                                       .AsQueryable();
 
                 if (!string.IsNullOrWhiteSpace(request.BlogSpecifications.Search))
                 {
