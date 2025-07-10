@@ -3,6 +3,8 @@ using SmokingCessation.Domain.Base;
 using SmokingCessation.Domain.DTOs.AccountDTO;
 using SmokingCessation.Domain.DTOs.AuthenDTO;
 using SmokingCessation.Domain.DTOs.CommentDTO;
+using SmokingCessation.Domain.DTOs.GroupDTO;
+using SmokingCessation.Domain.DTOs.GroupPostDTO;
 using SmokingCessation.Domain.DTOs.MemberShipPlanDTO;
 using SmokingCessation.Domain.DTOs.QuitPlanceDTO;
 using SmokingCessation.Domain.DTOs.SubscriptionDTO;
@@ -15,7 +17,7 @@ namespace SmokingCessation.Application.Mappers
         {
             CreateMap<BlogPost, CreateBlogRequest>().ReverseMap();
             CreateMap<BlogPost, BlogResponse>()
-                .ForMember(dest => dest.Author, opt => opt.MapFrom(src => src.User.FirstName + " " + src.User.LastName))
+                .ForMember(dest => dest.Author, opt => opt.MapFrom(src => src.User.LastName + " " + src.User.FirstName))
                 .ForMember(dest => dest.AvatarUrl, opt => opt.MapFrom(src => src.User.AvatarUrl))
                 .ReverseMap();
 			CreateMap(typeof(BasePaginatedList<>), typeof(BasePaginatedList<>));
@@ -40,7 +42,7 @@ namespace SmokingCessation.Application.Mappers
             CreateMap<BasePaginatedList<Message>, BasePaginatedList<ChatMessageResponse>>().ReverseMap();
             CreateMap<BasePaginatedList<ChatBox>, BasePaginatedList<ChatBoxCustomResponse>>().ReverseMap();
             CreateMap<BlogComment, CommentResponse>()
-                .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.User.FirstName + " " + src.User.LastName))
+                .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.User.LastName + " " + src.User.FirstName))
                 .ForMember(dest => dest.Image, opt => opt.MapFrom(src => src.User.AvatarUrl))
                 .ReverseMap();
             CreateMap<BasePaginatedList<BlogComment>, BasePaginatedList<CommentResponse>>().ReverseMap();
@@ -77,12 +79,12 @@ namespace SmokingCessation.Application.Mappers
                 .ReverseMap();
 
             CreateMap<User, GetCoachDTO>()
-                .ForMember(dest => dest.FullName, opt => opt.MapFrom(src => src.FirstName + " " + src.LastName))
+                .ForMember(dest => dest.FullName, opt => opt.MapFrom(src => src.LastName + " " + src.FirstName))
                 .ForMember(dest => dest.TotalBlogPosts, opt => opt.MapFrom(src => src.BlogPosts.Count));
 
 
             CreateMap<User, GetCoachByIdDTO>()
-				.ForMember(dest => dest.FullName, opt => opt.MapFrom(src => src.FirstName + " " + src.LastName))
+				.ForMember(dest => dest.FullName, opt => opt.MapFrom(src => src.LastName + " " + src.FirstName))
 				.ForMember(dest => dest.TotalBlogPosts, opt => opt.MapFrom(src => src.BlogPosts.Count))
 				.ForMember(dest => dest.TotalGroupPosts, opt => opt.MapFrom(src => src.GroupPosts.Count))
 				.ForMember(dest => dest.TotalGroups, opt => opt.MapFrom(src => src.GroupMembers.Where(gm => gm.Role == GroupRoles.Owner.ToString()).Count()))
@@ -99,6 +101,31 @@ namespace SmokingCessation.Application.Mappers
                 .ForMember(dest => dest.SmokingProfile, opt => opt.MapFrom(src => src.SmokingProfile))
                 .ReverseMap();
 
+
+            CreateMap<User, OwnerDTO>().ForMember(dest => dest.FullName, opt => opt.MapFrom(src => src.LastName + " "+src.FirstName));
+            CreateMap<Group, GetAllGroupDTO>()
+				.ForMember(dest => dest.CreateBy, opt => opt.MapFrom(src => src.Creator))
+				.ReverseMap();
+
+            CreateMap<Group, GetGroupByIdDTO>()
+                .ForMember(dest => dest.CreateBy, opt => opt.MapFrom(src => src.Creator))
+                .ForMember(dest => dest.TotalPosts, opt => opt.MapFrom(src => src.GroupPosts.Count));
+
+
+            CreateMap<Group, CreateGroupDTO>().ReverseMap();
+            CreateMap<GroupPost, GetAllGroupPostDTO>()
+                .ForMember(dest => dest.TotalComment, opt => opt.MapFrom(src => src.GroupComments.Count))
+                .ForMember(dest => dest.Author, opt => opt.MapFrom(src => src.Author))
+                .ForMember(dest => dest.Group, opt => opt.MapFrom(src => src.Group))
+				.ReverseMap();
+
+			CreateMap<Group, GroupPDTO>().ReverseMap();
+			CreateMap<User, AuthorDTO>()
+                .ForMember(dest => dest.FullName, opt => opt.MapFrom(src => src.LastName + " " + src.FirstName))
+				.ReverseMap();
+			CreateMap<User, CommenterDTO>().ReverseMap();
+			CreateMap<GroupComment, GroupCommentDTO>()
+                .ReverseMap();
 		}
     }
 }
