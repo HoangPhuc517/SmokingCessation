@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using SmokingCessation.Domain.Interfaces.AIGeneric;
 using SmokingCessation.Domain.Interfaces.Chat;
 using SmokingCessation.Domain.Interfaces.Repositories;
 using SmokingCessation.Domain.Interfaces.Services;
@@ -37,9 +38,10 @@ namespace SmokingCessation.Infrastructure
 			services.AddScoped<IUserContextService, UserContextService>();
             services.AddScoped<IUploadImageService, UploadImageService>();
 			services.AddScoped<IPayOSService, PayOSService>();
+			services.AddScoped<ICreateQuitPlanAiService, CreateQuitPlanAiService>();
 
 
-			services.AddSingleton(sp =>
+            services.AddSingleton(sp =>
 			{
 				var settings = sp.GetRequiredService<IOptions<PayOSOptions>>().Value;
 				if (string.IsNullOrEmpty(settings.ClientId) ||

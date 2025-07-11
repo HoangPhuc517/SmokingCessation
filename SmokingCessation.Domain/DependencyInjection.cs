@@ -5,6 +5,7 @@ using SmokingCessation.Domain.Interfaces.Services;
 using SmokingCessation.Domain.Options;
 using System.Security.Principal;
 
+
 namespace SmokingCessation.Domain
 {
 	public static class DependencyInjection
@@ -20,7 +21,9 @@ namespace SmokingCessation.Domain
 			services.Configure<FrontEndOptions>(configuration.GetSection(FrontEndOptions.SectionName));
 			services.Configure<PayOSOptions>(configuration.GetSection(PayOSOptions.SectionName));
 
-			return services;
+            services.Configure<OpenAiOptions>(configuration.GetSection(OpenAiOptions.SectionName));
+
+            return services;
             
         }
 

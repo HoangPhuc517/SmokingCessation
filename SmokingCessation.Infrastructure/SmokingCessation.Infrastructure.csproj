@@ -29,6 +29,8 @@
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="8.0.2" />
     <PackageReference Include="Microsoft.Extensions.Http" Version="8.0.1" />
     <PackageReference Include="MimeKit" Version="4.13.0" />
+    <PackageReference Include="OpenAI" Version="2.2.0" />
+    <PackageReference Include="OpenAI.Client" Version="0.2.0" />
     <PackageReference Include="payOS" Version="1.0.9" />
     <PackageReference Include="Serilog.AspNetCore" Version="8.0.1" />
   </ItemGroup>
