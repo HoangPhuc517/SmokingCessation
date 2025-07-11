@@ -1,10 +1,7 @@
 ﻿using SmokingCessation.Application.Queries.GroupQuery;
-using SmokingCessation.Domain.DTOs.AccountDTO;
 using SmokingCessation.Domain.DTOs.GroupDTO;
 using SmokingCessation.Domain.Enums;
 using SmokingCessation.Domain.Enums.GroupEnums;
-using SmokingCessation.Domain.Enums.UserSortField;
-using System;
 using System.Linq.Expressions;
 
 namespace SmokingCessation.Application.Handlers.GroupHandler
