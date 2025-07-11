@@ -71,5 +71,8 @@
         public const string ErrorMessageObjectNotFound = "Object not found.";
 		public const string ErrorMessageObjectAlreadyExists = "Object already exists.";
         #endregion
+
+
+		public const string ErrorMessageForbidden = "Bạn không được phép chỉnh sửa dữ liệu này.";
     }
 }

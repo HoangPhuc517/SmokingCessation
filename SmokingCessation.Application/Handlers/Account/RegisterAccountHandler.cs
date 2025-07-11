@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using SmokingCessation.Application.Commands.Account;
 using SmokingCessation.Domain.Base;
 using SmokingCessation.Domain.Entities;
-using SmokingCessation.Domain.Enums;
+using SmokingCessation.Domain.Enums.UserEnums;
 using SmokingCessation.Domain.Interfaces.Services;
 using SmokingCessation.Domain.Interfaces.UOW;
 using SmokingCessation.Domain.Store;
@@ -13,7 +13,7 @@ using System.Net;
 
 namespace SmokingCessation.Application.Handlers.Account
 {
-	public class RegisterAccountHandler : IRequestHandler<RegisterAccountCommand, string>
+    public class RegisterAccountHandler : IRequestHandler<RegisterAccountCommand, string>
 	{
 		private readonly UserManager<User> _userManager;
 		private readonly RoleManager<IdentityRole<Guid>> _roleManager;
