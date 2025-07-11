@@ -20,8 +20,8 @@ namespace SmokingCessation.Infrastructure.Data.ConfigEntities
             builder.Property(x => x.Note).HasMaxLength(1000);
             builder.Property(x => x.UserId).IsRequired();
             builder.HasOne(x => x.User)
-                .WithOne(u => u.DailyProgress)
-                .HasForeignKey<DailyProgress>(x => x.UserId)
+                .WithMany(u => u.DailyProgresses)
+                .HasForeignKey(x => x.UserId)
                 .OnDelete(DeleteBehavior.Cascade);
         }
     }

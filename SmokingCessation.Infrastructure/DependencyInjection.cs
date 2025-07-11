@@ -1,11 +1,13 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
 using SmokingCessation.Domain.Interfaces.Chat;
 using SmokingCessation.Domain.Interfaces.Repositories;
 using SmokingCessation.Domain.Interfaces.Services;
 using SmokingCessation.Domain.Interfaces.UOW;
 using SmokingCessation.Domain.Options;
+using SmokingCessation.Infrastructure.BackgroundJobs;
 using SmokingCessation.Infrastructure.Data;
 using SmokingCessation.Infrastructure.Externals.Notification;
 using SmokingCessation.Infrastructure.Externals.PaymentGateway;
@@ -50,7 +52,7 @@ namespace SmokingCessation.Infrastructure
 				}
 				return new PayOS(settings.ClientId, settings.ApiKey, settings.ChecksumKey);
 			});
-
+			services.AddHostedService<AchievementBackgroundService>();
             return services;
 		}
 	}

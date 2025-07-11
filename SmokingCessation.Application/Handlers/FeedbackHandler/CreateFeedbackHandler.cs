@@ -17,12 +17,12 @@ namespace SmokingCessation.Application.Handlers.FeedbackHandler
             _unitOfWork.BeginTransaction();
             try
             {
-                var feedback = _mapper.Map<SmokingCessation.Domain.Entities.Feedback>(request.CreateFeedbackDto);
+                var feedback = _mapper.Map<Feedback>(request.CreateFeedbackDto);
                 var user = _unitOfWork.GetRepository<User>().Entities.FirstOrDefault(c => c.Id == request.CreateFeedbackDto.UserId);
                 feedback.CreatedBy = user.FirstName; // CurrentUserID
                 if (feedback == null) throw new BaseException(StatusCodes.Status400BadRequest, ErrorMessages.ErrorMessageObjectNull);
 
-                await _unitOfWork.GetRepository<SmokingCessation.Domain.Entities.Feedback>().InsertAsync(feedback);
+                await _unitOfWork.GetRepository<Feedback>().InsertAsync(feedback);
                 await _unitOfWork.SaveAsync();
                 _unitOfWork.CommitTransaction();
                 var response = _mapper.Map<FeedbackResponse>(feedback);

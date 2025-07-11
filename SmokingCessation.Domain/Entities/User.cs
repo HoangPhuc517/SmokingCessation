@@ -32,7 +32,7 @@ namespace SmokingCessation.Domain.Entities
 		public ICollection<GroupPost> GroupPosts { get; set; }
 		public ICollection<GroupComment> GroupComments { get; set; }
 		public ICollection<ChatBox> ChatBoxes { get; set; }
-		public DailyProgress DailyProgress { get; set; }
+		public ICollection<DailyProgress> DailyProgresses { get; set; }
 		public ICollection<QuitPlan> QuitPlans { get; set; }
 		public ICollection<UserAchievement> UserAchievements { get; set; }
 		public ICollection<BlogPost> BlogPosts { get; set; }
