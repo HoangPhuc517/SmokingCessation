@@ -41,6 +41,7 @@ namespace SmokingCessation.Infrastructure
             services.AddScoped<IUploadImageService, UploadImageService>();
 			services.AddScoped<IPayOSService, PayOSService>();
 			services.AddScoped<ICreateQuitPlanAiService, CreateQuitPlanAiService>();
+			services.AddScoped<IGenerateMotivationService, GenerateMotivationService>();
 
 
             services.AddSingleton(sp =>
@@ -54,7 +55,13 @@ namespace SmokingCessation.Infrastructure
 				}
 				return new PayOS(settings.ClientId, settings.ApiKey, settings.ChecksumKey);
 			});
-			services.AddHostedService<AchievementBackgroundService>();
+
+
+            // Registering the hub
+            services.AddHostedService<AchievementBackgroundService>();
+			services.AddHostedService<MotivationNotificationBackgroundService>();
+
+
             return services;
 		}
 	}
