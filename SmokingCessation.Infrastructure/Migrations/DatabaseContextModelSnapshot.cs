@@ -408,8 +408,7 @@ namespace SmokingCessation.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("UserId")
-                        .IsUnique();
+                    b.HasIndex("UserId");
 
                     b.ToTable("DailyProgresses", (string)null);
                 });
@@ -1405,8 +1404,8 @@ namespace SmokingCessation.Infrastructure.Migrations
             modelBuilder.Entity("SmokingCessation.Domain.Entities.DailyProgress", b =>
                 {
                     b.HasOne("SmokingCessation.Domain.Entities.User", "User")
-                        .WithOne("DailyProgress")
-                        .HasForeignKey("SmokingCessation.Domain.Entities.DailyProgress", "UserId")
+                        .WithMany("DailyProgresses")
+                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -1656,8 +1655,7 @@ namespace SmokingCessation.Infrastructure.Migrations
 
                     b.Navigation("ChatBoxes");
 
-                    b.Navigation("DailyProgress")
-                        .IsRequired();
+                    b.Navigation("DailyProgresses");
 
                     b.Navigation("Feedbacks");
 

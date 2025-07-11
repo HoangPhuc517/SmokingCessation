@@ -1,11 +1,13 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
 using SmokingCessation.Domain.Interfaces.Chat;
 using SmokingCessation.Domain.Interfaces.Repositories;
 using SmokingCessation.Domain.Interfaces.Services;
 using SmokingCessation.Domain.Interfaces.UOW;
 using SmokingCessation.Domain.Options;
+using SmokingCessation.Infrastructure.BackgroundJobs;
 using SmokingCessation.Infrastructure.Data;
 using SmokingCessation.Infrastructure.Externals.Notification;
 using SmokingCessation.Infrastructure.Hubs;
@@ -36,7 +38,7 @@ namespace SmokingCessation.Infrastructure
 			services.AddScoped<IUserAgentService, UserArgentService>();
 			services.AddScoped<IUserContextService, UserContextService>();
             services.AddScoped<IUploadImageService, UploadImageService>();
-
+			services.AddHostedService<AchievementBackgroundService>();
             return services;
 		}
 	}
