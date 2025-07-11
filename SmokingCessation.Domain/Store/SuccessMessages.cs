@@ -7,6 +7,7 @@
         public const string SuccessMessageRegister = "Account has been created.";
         public const string SuccessMessageConfirmEmail = "Email has been verified.";
         public const string SuccessMessageCreate = "Creation successful.";
+        public const string SuccessMessageJoined = "Join This Group Successful.";
         public const string SuccessMessageResetPassword = "Your password has been changed successfully.";
         public const string SuccessMessagePasswordResetLinkSent = "A password reset link has been sent to your email.";
 

@@ -1,6 +1,6 @@
 ﻿namespace SmokingCessation.Domain.DTOs.GroupPostDTO
 {
-	public class GetAllGroupPostDTO
+	public class GetGroupPostDTO
 	{
 		public Guid Id { get; set; }
 		public string Title { get; set; }

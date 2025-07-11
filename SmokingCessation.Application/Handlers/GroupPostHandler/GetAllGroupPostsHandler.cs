@@ -8,7 +8,7 @@ using System.Linq.Expressions;
 
 namespace SmokingCessation.Application.Handlers.GroupPostHandler
 {
-	public class GetAllGroupPostsHandler : IRequestHandler<GetAllGroupPostsQuery, BasePaginatedList<GetAllGroupPostDTO>>
+	public class GetAllGroupPostsHandler : IRequestHandler<GetAllGroupPostsQuery, BasePaginatedList<GetGroupPostDTO>>
 	{
 		private readonly IUnitOfWork _unitOfWork;
 		private readonly IMapper _mapper;
@@ -18,11 +18,9 @@ namespace SmokingCessation.Application.Handlers.GroupPostHandler
 			_unitOfWork = unitOfWork;
 			_mapper = mapper;
 		}
-		public async Task<BasePaginatedList<GetAllGroupPostDTO>> Handle(GetAllGroupPostsQuery request, CancellationToken cancellationToken)
+		public async Task<BasePaginatedList<GetGroupPostDTO>> Handle(GetAllGroupPostsQuery request, CancellationToken cancellationToken)
 		{
 			var orderByExpr = GetOrderBy(request.SpecParams.SortField);
-
-			Expression<Func<User, bool>>? predicate = null;
 
 			var list = await _unitOfWork
 				.GetRepository<GroupPost>()
@@ -35,7 +33,7 @@ namespace SmokingCessation.Application.Handlers.GroupPostHandler
 				isDescending: request.SpecParams.Sort == SortEnum.Descending
 				);
 
-			return _mapper.Map<BasePaginatedList<GetAllGroupPostDTO>>(list);
+			return _mapper.Map<BasePaginatedList<GetGroupPostDTO>>(list);
 		}
 
 		private Expression<Func<GroupPost, object>>? GetOrderBy(GroupPostFieldEnum? field)
