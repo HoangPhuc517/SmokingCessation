@@ -88,7 +88,7 @@ namespace SmokingCessation.Presentation.Controllers
         }
 
         [HttpPost("generate/ai")]
-        public async Task<IActionResult> GenerateQuitPlan([FromBody] CreateQuitPlanWithAI input)
+        public async Task<ActionResult<CreateQuitPlanceRequest>> GenerateQuitPlan([FromBody] CreateQuitPlanWithAI input)
         {
             var query = new GenerateQuitPlanWithAIQuery(input);
             var result = await sender.Send(query);
