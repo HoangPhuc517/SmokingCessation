@@ -18,6 +18,24 @@ namespace SmokingCessation.Presentation.Controllers
 		}
 
 		[HttpGet]
+		[Route("joined")]
+		public async Task<ActionResult<BasePaginatedList<GetAllGroupDTO>>> GetAllJoinedGroups([FromQuery] GroupSpecifications specifications)
+		{
+			var query = new GetJoinedGroupsQuery(specifications);
+
+			return await sender.Send(query);
+		}
+
+		[HttpGet]
+		[Route("created")]
+		public async Task<ActionResult<BasePaginatedList<GetAllGroupDTO>>> GetAllCreatedGroups([FromQuery] GroupSpecifications specifications)
+		{
+			var query = new GetCreatedGroupsQuery(specifications);
+
+			return await sender.Send(query);
+		}
+
+		[HttpGet]
 		[Route("{id}")]
 		public async Task<ActionResult<GetGroupByIdDTO>> GetGroupById(Guid id)
 		{

@@ -17,15 +17,32 @@ namespace SmokingCessation.Application.Handlers.GroupHandler
 		}
 		public async Task<string> Handle(CreateGroupCommand request, CancellationToken cancellationToken)
 		{
+			_unitOfWork.BeginTransaction();
 			try
 			{
+				var userId = _userContextService.GetUserId();
+				var userRole = _userContextService.GetUserRole();
+
+				if (userRole == RoleEnum.Member.ToString())
+				{
+					throw new BaseException(StatusCodes.Status403Forbidden, "You are not allowed to create a group");
+				}
+
 				var group = _mapper.Map<Group>(request.CreateGroupDTO);
+				group.CreateBy = userId;
 
-				group.CreateBy = _userContextService.GetUserId();
-			
 				await _unitOfWork.GetRepository<Group>().InsertAsync(group);
-				await _unitOfWork.SaveAsync();
 
+				var member = new GroupMember
+				{
+					GroupId = group.Id,
+					UserId = userId,
+					Role = GroupRoles.Member.ToString()
+				};
+			
+				await _unitOfWork.GetRepository<GroupMember>().InsertAsync(member);
+				await _unitOfWork.SaveAsync();
+				_unitOfWork.CommitTransaction();
 				return SuccessMessages.SuccessMessageCreate;
 			}
 			catch

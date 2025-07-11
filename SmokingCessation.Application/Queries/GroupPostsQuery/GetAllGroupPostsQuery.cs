@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace SmokingCessation.Application.Queries.GroupPostsQuery
 {
-	public class GetAllGroupPostsQuery : IRequest<BasePaginatedList<GetAllGroupPostDTO>>
+	public class GetAllGroupPostsQuery : IRequest<BasePaginatedList<GetGroupPostDTO>>
 	{
 		public GroupPostSpecifications SpecParams { get; set; }
 
