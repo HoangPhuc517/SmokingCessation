@@ -13,15 +13,12 @@
     <PackageReference Include="Microsoft.AspNetCore.Identity" Version="2.3.1" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="8.0.2" />
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.3" />
+    <PackageReference Include="OpenAI" Version="2.2.0" />
+    <PackageReference Include="OpenAI.Client" Version="0.2.0" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\SmokingCessation.Domain\SmokingCessation.Domain.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Commands\Achievement\" />
-    <Folder Include="Handlers\Achievement\" />
   </ItemGroup>
 
 </Project>

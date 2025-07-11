@@ -1,10 +1,12 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using MediatR;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using SmokingCessation.Application.Commands.QuitPlan;
 using SmokingCessation.Application.Handlers.QuitPlanHandler;
 using SmokingCessation.Application.Queries.QuitPlan;
 using SmokingCessation.Domain.DTOs.ChatDTO;
 using SmokingCessation.Domain.DTOs.QuitPlanceDTO;
+using SmokingCessation.Domain.Interfaces.AIGeneric;
 
 namespace SmokingCessation.Presentation.Controllers
 {
@@ -12,6 +14,7 @@ namespace SmokingCessation.Presentation.Controllers
     [ApiController]
     public class QuitPlanceController(ISender sender) : ControllerBase
     {
+
         [HttpPost]
         public async Task<ActionResult<string>> CreateQuitPlan([FromBody] CreateQuitPlanceRequest createQuitPlanceRequest)
         {
@@ -60,7 +63,7 @@ namespace SmokingCessation.Presentation.Controllers
             return Ok(response);
         }
 
-        [HttpPatch("/phrases")]
+        [HttpPatch("phrases")]
         public async Task<ActionResult<string>> UpdateQuitPlanPhrase([FromBody] UpdateQuitPlancePhraseRequest updateQuitPlanPhraseRequest)
         {
             var command = new UpdateQuitPlanPhraseCommand(updateQuitPlanPhraseRequest);
@@ -68,7 +71,7 @@ namespace SmokingCessation.Presentation.Controllers
             return Ok(response);
         }
 
-        [HttpPost("/phrases")]
+        [HttpPost("phrases")]
         public async Task<ActionResult<string>> CreateQuitPlanPhrase([FromBody] CreatePharaseByPlanIdRequest createQuitPlanPhraseRequest)
         {
             var command = new CreateQuitPlanPhraseCommand(createQuitPlanPhraseRequest);
@@ -76,12 +79,20 @@ namespace SmokingCessation.Presentation.Controllers
             return Ok(response);
         }
 
-        [HttpDelete("/phrases/{id}")]
+        [HttpDelete("phrases/{id}")]
         public async Task<ActionResult<string>> DeleteQuitPlanPhrase(Guid id)
         {
             var command = new DeleteQuitPlanPhraseCommand(id);
             var response = await sender.Send(command);
             return Ok(response);
+        }
+
+        [HttpPost("generate/ai")]
+        public async Task<ActionResult<CreateQuitPlanceRequest>> GenerateQuitPlan([FromBody] CreateQuitPlanWithAI input)
+        {
+            var query = new GenerateQuitPlanWithAIQuery(input);
+            var result = await sender.Send(query);
+            return Ok(result);
         }
     }
 }
