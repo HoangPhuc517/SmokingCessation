@@ -20,7 +20,6 @@ namespace SmokingCessation.Presentation.Controllers
 			return await sender.Send(query);
 		}
 
-
 		/// <summary>
 		/// Lấy post detiail.
 		/// </summary>
@@ -46,6 +45,14 @@ namespace SmokingCessation.Presentation.Controllers
 			return await sender.Send(query);
 		}
 
+		[HttpGet]
+		[Route("own-posts")]
+		public async Task<ActionResult<BasePaginatedList<GetOwnPostDTO>>> GetOwnPosts([FromQuery] GroupPostSpecifications specifications)
+		{
+			var query = new GetOwnPostQuery(specifications);
+
+			return await sender.Send(query);
+		}
 
 		/// <summary>
 		/// Update post (chỉ author của bài post đó or role Admin mới update được).

@@ -10,10 +10,10 @@ namespace SmokingCessation.Presentation.Controllers
     [ApiController]
     public class AchievementController(ISender sender) : ControllerBase
     {
-        /// <summary>
-        /// Get Ranking (sort by pointasc or pointdesc)
-        /// </summary>
-        [HttpGet]
+		/// <summary>
+		/// Get Ranking (sort by pointasc or pointdesc)
+		/// </summary>
+		[HttpGet]
         public async Task<ActionResult<BasePaginatedList<RankingDto>>> GetAllFeedback([FromQuery] BaseSpecification Params)
         {
             try
@@ -37,10 +37,11 @@ namespace SmokingCessation.Presentation.Controllers
             }
 
         }
-        /// <summary>
-        /// Get User achievement
-        /// </summary>
-        [HttpGet("user")]
+
+		/// <summary>
+		/// Get User achievement
+		/// </summary>
+		[HttpGet("user")]
         [Authorize]
         public async Task<ActionResult<BaseResponse<BasePaginatedList<UserAchievementsResponse>>>> GetAchievementForUser([FromQuery] BaseSpecification param)
         {

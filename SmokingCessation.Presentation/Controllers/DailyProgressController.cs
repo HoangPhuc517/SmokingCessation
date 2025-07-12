@@ -11,10 +11,11 @@ namespace SmokingCessation.Presentation.Controllers
     [ApiController]
     public class DailyProgressController(ISender sender) : ControllerBase
     {
-        /// <summary>
-        /// Create daily survey
-        /// </summary>
-        [HttpPost]
+
+		/// <summary>
+		/// Create daily survey
+		/// </summary>
+		[HttpPost]
         public async Task<ActionResult<BaseResponse<DailyProgressResponse>>> CreateDailyProgress(CreateDailyProgress model) 
         {
             try
@@ -41,10 +42,11 @@ namespace SmokingCessation.Presentation.Controllers
                         ex.Message, HttpStatusCode.InternalServerError));
             }
         }
-        /// <summary>
-        /// Get Daily Progress of user (sort by startdateasc or startdatedesc)
-        /// </summary>
-        [HttpGet]
+
+		/// <summary>
+		/// Get Daily Progress of user (sort by startdateasc or startdatedesc)
+		/// </summary>
+		[HttpGet]
         [Authorize]
         public async Task<ActionResult<BaseResponse<BasePaginatedList<DailyProgressResponse>>>>GetDailyProgress([FromQuery] BaseSpecification model)
         {
