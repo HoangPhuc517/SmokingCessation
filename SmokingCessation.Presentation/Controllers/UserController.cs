@@ -10,9 +10,7 @@ namespace SmokingCessation.Presentation.Controllers
 	public class UserController(ISender sender) : ApiControllerBase
 	{
 
-		/// <summary>
-		/// Admin lấy ds người dùng.
-		/// </summary>
+		
 		[HttpGet]
 		[Authorize(Roles = RoleNames.Admin)]
 		public async Task<IActionResult> GetAllUser([FromQuery] UserSpecifications userSpecParams)
@@ -24,9 +22,7 @@ namespace SmokingCessation.Presentation.Controllers
 		}
 
 
-		/// <summary>
-		/// Danh sách coach.
-		/// </summary>
+		
 		[HttpGet]
 		[Route("get-coaches")]
 		public async Task<ActionResult<BasePaginatedList<GetCoachDTO>>> GetAllCoaches(string? SearchTerm, int PageSize = 1, int PageNumber = 10)
@@ -36,9 +32,7 @@ namespace SmokingCessation.Presentation.Controllers
 			return await sender.Send(command);
 		}
 
-		/// <summary>
-		/// Lấy coach profile. (Author (Admin, Member))
-		/// </summary>
+
 		[HttpGet]
 		[Authorize(Roles = RoleNames.MemberOrAdmin)]
 		[Route("get-coach/{coachId}")]
@@ -50,9 +44,6 @@ namespace SmokingCessation.Presentation.Controllers
 		}
 
 
-		/// <summary>
-		/// User Update Profile.
-		/// </summary>
 		[HttpPut]
 		[Route("update-profile")]
 		public async Task<ActionResult<UpdateResponseDTO>> UpdateProfile([FromForm] UpdateProfileDTO request)
@@ -63,14 +54,6 @@ namespace SmokingCessation.Presentation.Controllers
 		}
 
 
-		/// <summary>
-		/// Thông tin user
-		/// </summary>
-		/// <param name="userId">
-		/// - Get Own Profile: userId = null
-		/// - Get Profile By Id: userId = Guid
-		/// </param>
-		/// <returns>Trả về token nếu đăng nhập thành công</returns>
 		[HttpGet]
 		[Route("get-profile")]
 		public async Task<IActionResult> GetUserProfile(Guid? userId)

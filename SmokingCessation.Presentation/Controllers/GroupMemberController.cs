@@ -11,11 +11,7 @@ namespace SmokingCessation.Presentation.Controllers
 	public class GroupMemberController(ISender sender) : ControllerBase
 	{
 
-		/// <summary>
-		/// Join a group by its ID.
-		/// </summary>
-		/// <param name="id"></param>
-		/// <returns></returns>
+	
 		[HttpPost]
 		[Route("join-group")]
 		public async Task<ActionResult<string>> JoinGroup(Guid id)
