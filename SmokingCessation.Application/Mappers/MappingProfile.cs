@@ -1,14 +1,22 @@
-﻿using AutoMapper;
-using SmokingCessation.Domain.Base;
+
 using SmokingCessation.Domain.DTOs.AccountDTO;
 using SmokingCessation.Domain.DTOs.AuthenDTO;
 using SmokingCessation.Domain.DTOs.CommentDTO;
 using SmokingCessation.Domain.DTOs.GroupDTO;
+using SmokingCessation.Domain.DTOs.GroupMemberDTO;
 using SmokingCessation.Domain.DTOs.GroupPostDTO;
 using SmokingCessation.Domain.DTOs.MemberShipPlanDTO;
+using SmokingCessation.Domain.DTOs.PostCommentDTO;
 using SmokingCessation.Domain.DTOs.QuitPlanceDTO;
 using SmokingCessation.Domain.DTOs.SubscriptionDTO;
 using SmokingCessation.Domain.Enums;
+using AutoMapper;
+using SmokingCessation.Domain.Base;
+using SmokingCessation.Domain.DTOs.AchievementsDTO;
+using SmokingCessation.Domain.DTOs.AuthenDTO;
+using SmokingCessation.Domain.DTOs.CommentDTO;
+using SmokingCessation.Domain.DTOs.DailyProgressDTO;
+using SmokingCessation.Domain.DTOs.SmokingProfileDTO;
 namespace SmokingCessation.Application.Mappers
 {
     public class MappingProfile : Profile
@@ -113,7 +121,7 @@ namespace SmokingCessation.Application.Mappers
 
 
             CreateMap<Group, CreateGroupDTO>().ReverseMap();
-            CreateMap<GroupPost, GetAllGroupPostDTO>()
+            CreateMap<GroupPost, GetGroupPostDTO>()
                 .ForMember(dest => dest.TotalComment, opt => opt.MapFrom(src => src.GroupComments.Count))
                 .ForMember(dest => dest.Author, opt => opt.MapFrom(src => src.Author))
                 .ForMember(dest => dest.Group, opt => opt.MapFrom(src => src.Group))
@@ -126,6 +134,51 @@ namespace SmokingCessation.Application.Mappers
 			CreateMap<User, CommenterDTO>().ReverseMap();
 			CreateMap<GroupComment, GroupCommentDTO>()
                 .ReverseMap();
-		}
+
+            CreateMap<GroupPost, GetPostByGroupIdDTO>()
+                .ForMember(dest => dest.Author, opt => opt.MapFrom(src => src.Author))
+				.ForMember(dest => dest.TotalComment, opt => opt.MapFrom(src => src.GroupComments.Count))
+				.ReverseMap();
+
+			CreateMap<GroupPost, CreateGroupPostDTO>().ReverseMap();
+			CreateMap<GroupMember, GetAllMembersDTO>()
+                .ForMember(dest => dest.FullName, opt => opt.MapFrom(src => src.User.LastName + " " + src.User.FirstName))
+				 .ForMember(dest => dest.AvatarUrl, opt => opt.MapFrom(src => src.User.AvatarUrl))
+				  .ForMember(dest => dest.TotalPoint, opt => opt.MapFrom(src => src.User.TotalPoint))
+				   .ForMember(dest => dest.JoinAt, opt => opt.MapFrom(src => src.CreatedTime))
+				.ReverseMap();
+
+
+            CreateMap<GroupComment, GroupCommentDTO>()
+                .ForMember(dest => dest.TotalReplies, opt => opt.MapFrom(src => src.ParentComment))
+                .ForMember(dest => dest.Commenter, opt => opt.MapFrom(src => src.Author))
+				.ReverseMap();
+            CreateMap<User, CommenterDTO>()
+				.ForMember(dest => dest.FullName, opt => opt.MapFrom(src => src.LastName + " " + src.FirstName))
+				.ReverseMap();
+
+            CreateMap<User, UpdateResponseDTO>().ReverseMap();
+            CreateMap<User, RankingDto>()
+                .ForMember(dest => dest.FullName, opt => opt.MapFrom(src => src.FirstName))
+                .ReverseMap();
+            CreateMap<BasePaginatedList<User>, BasePaginatedList<RankingDto>>().ReverseMap();
+            CreateMap<SmokingProfile, CreateSmokingProfile>().ReverseMap();
+            CreateMap<SmokingProfile, UpdateSmokingProfile>().ReverseMap();
+            CreateMap<SmokingProfile, SmokingProfileResponse>().ReverseMap();
+            CreateMap<DailyProgress, CreateDailyProgress>().ReverseMap();
+            CreateMap<DailyProgress, DailyProgressResponse>().ReverseMap();
+            CreateMap<BasePaginatedList<DailyProgress>, BasePaginatedList<DailyProgressResponse>>().ReverseMap();
+            CreateMap<UserAchievement, UserAchievementsResponse>()
+                .ForMember(dest => dest.Title, opt => opt.MapFrom(src => src.Achievement.Title))
+                .ForMember(dest => dest.IconUrl, opt => opt.MapFrom(src => src.Achievement.IconUrl))
+                .ForMember(dest => dest.Description, opt => opt.MapFrom(src => src.Achievement.Description))
+                .ForMember(dest => dest.Points, opt => opt.MapFrom(src => src.Achievement.Points))
+                .ForMember(dest => dest.Type, opt => opt.MapFrom(src => src.Achievement.Type))
+                .ReverseMap();
+
+            CreateMap<BasePaginatedList<UserAchievement>, BasePaginatedList<UserAchievementsResponse>>()
+                .ReverseMap();
+
+        }
     }
 }

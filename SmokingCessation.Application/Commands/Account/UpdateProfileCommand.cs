@@ -2,7 +2,7 @@
 
 namespace SmokingCessation.Application.Commands.Account
 {
-	public class UpdateProfileCommand : IRequest<string>
+	public class UpdateProfileCommand : IRequest<UpdateResponseDTO>
 	{
 		public UpdateProfileDTO profileDTO { get; set; }
 

@@ -1,5 +1,4 @@
-﻿
-namespace SmokingCessation.Infrastructure.Middleware
+﻿namespace SmokingCessation.Infrastructure.Middleware
 {
     public class ExceptionHandlingMiddleware
     {
@@ -28,18 +27,13 @@ namespace SmokingCessation.Infrastructure.Middleware
             {
                 _logger.LogError(ex, "Unhandled exception");
 
-                var errorDetail = new
-                {
-                    error = ex.Message,
-                    innerError = ex.InnerException?.Message,
-                    stackTrace = ex.StackTrace
-                };
-
                 context.Response.StatusCode = 500;
                 context.Response.ContentType = "application/json";
-                await context.Response.WriteAsJsonAsync(errorDetail);
+                await context.Response.WriteAsJsonAsync(new
+                {
+                    error = ex.Message
+                });
             }
-
         }
     }
 }

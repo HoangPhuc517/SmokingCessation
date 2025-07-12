@@ -12,7 +12,6 @@ namespace SmokingCessation.Presentation.Controllers
     public class FeedbackController(ISender sender) : ControllerBase
     {
         [HttpPost]
-        //[Authorize]
         public async Task<ActionResult<BaseResponse<FeedbackResponse>>>CreateFeedback([FromBody] CreateFeedbackDto request)
         {
             try

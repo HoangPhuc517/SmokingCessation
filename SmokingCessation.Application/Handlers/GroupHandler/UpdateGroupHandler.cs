@@ -1,4 +1,5 @@
 ﻿using SmokingCessation.Application.Commands.GroupCommand;
+using SmokingCessation.Domain.Interfaces.Services;
 
 namespace SmokingCessation.Application.Handlers.GroupHandler
 {
@@ -6,8 +7,11 @@ namespace SmokingCessation.Application.Handlers.GroupHandler
 	{
 		public async Task<Unit> Handle(UpdateGroupCommand request, CancellationToken cancellationToken)
 		{
+			_unitOfWork.BeginTransaction();
 			try
 			{
+				var userId = _userContext.GetUserId();
+				var userRole = _userContext.GetUserRole();
 				var group = await _unitOfWork.GetRepository<Group>().GetByIdAsync(request.id);
 
 				if (group == null)
@@ -15,7 +19,7 @@ namespace SmokingCessation.Application.Handlers.GroupHandler
 					throw new BaseException(StatusCodes.Status404NotFound, ErrorMessages.ErrorMessageNotFound);
 				}
 
-				if (group.Id != _userContext.GetUserId() && _userContext.GetUserRole() != RoleNames.Admin)
+				if (group.CreateBy != userId && userRole != RoleNames.Admin)
 				{
 					throw new BaseException(StatusCodes.Status403Forbidden, ErrorMessages.ErrorMessageForbidden);
 				}
@@ -27,6 +31,7 @@ namespace SmokingCessation.Application.Handlers.GroupHandler
 
 				await _unitOfWork.GetRepository<Group>().UpdateAsync(group);
 				await _unitOfWork.SaveAsync();
+				_unitOfWork.CommitTransaction();
 				return Unit.Value;
 			}
 			catch (Exception ex)

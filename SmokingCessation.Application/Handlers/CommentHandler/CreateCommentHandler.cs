@@ -1,13 +1,8 @@
 ﻿using SmokingCessation.Application.Commands.Comment;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SmokingCessation.Application.Handlers.CommentHandler
 {
-    public class CreateCommentHandler : IRequestHandler<CreateCommentCommand, string>
+	public class CreateCommentHandler : IRequestHandler<CreateCommentCommand, string>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;

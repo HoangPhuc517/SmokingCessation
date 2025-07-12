@@ -1,48 +1,46 @@
-﻿using SmokingCessation.Domain.Interfaces.Services;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using SmokingCessation.Domain.DTOs.AccountDTO;
 
 namespace SmokingCessation.Application.Handlers.Account
 {
-	public class UpdateProfileHandler : IRequestHandler<UpdateProfileCommand, string>
+	public class UpdateProfileHandler : IRequestHandler<UpdateProfileCommand, UpdateResponseDTO>
 	{
 
 		private readonly IUnitOfWork _unitOfWork;
 		private readonly IUserContextService _userService;
+		private readonly IMapper _mapper;
 		private readonly IUploadImageService _imageService;
 
-		public UpdateProfileHandler(IUnitOfWork unitOfWork, IUserContextService userService, IUploadImageService imageService)
+		public UpdateProfileHandler(IUnitOfWork unitOfWork, IUserContextService userService, IUploadImageService imageService, IMapper mapper)
 		{
 			_unitOfWork = unitOfWork;
 			_userService = userService;
 			_imageService = imageService;
+			_mapper = mapper;
 		}
 
-		public async Task<string> Handle(UpdateProfileCommand request, CancellationToken cancellationToken)
+		public async Task<UpdateResponseDTO> Handle(UpdateProfileCommand request, CancellationToken cancellationToken)
 		{
-			var userId = _userService.GetUserId();
-
-			var user = await _unitOfWork.GetRepository<User>().FirstOrDefaultAsync(s => s.Id == userId) ??
-							throw new BaseException((int)HttpStatusCode.Unauthorized, ErrorMessages.ErrorMessageUnauthorized);
-
-			user.FirstName = request.profileDTO.FirstName;
-			user.LastName = request.profileDTO.LastName;
-			user.DOB = request.profileDTO.DOB;
-			user.Gender = request.profileDTO.Gender;
-			user.Bio = request.profileDTO.Bio;
-
-			if (request.profileDTO.AvatarUrl != null) user.AvatarUrl = await _imageService.UploadImageAsync(request.profileDTO.AvatarUrl);
-
 			_unitOfWork.BeginTransaction();
 			try
 			{
+				var userId = _userService.GetUserId();
+
+				var user = await _unitOfWork.GetRepository<User>().FirstOrDefaultAsync(s => s.Id == userId) ??
+								throw new BaseException(StatusCodes.Status401Unauthorized, ErrorMessages.ErrorMessageUnauthorized);
+
+				user.FirstName = request.profileDTO.FirstName;
+				user.LastName = request.profileDTO.LastName;
+				user.DOB = request.profileDTO.DOB;
+				user.Gender = request.profileDTO.Gender;
+				user.Bio = request.profileDTO.Bio;
+
+				if (request.profileDTO.AvatarUrl != null) user.AvatarUrl = await _imageService.UploadImageAsync(request.profileDTO.AvatarUrl);
+
 				await _unitOfWork.GetRepository<User>().UpdateAsync(user);
 				await _unitOfWork.SaveAsync();
 				_unitOfWork.CommitTransaction();
-				return SuccessMessages.SuccessMessageTaskCompleted;
+
+				return _mapper.Map<UpdateResponseDTO>(user);
 			}
 			catch
 			{

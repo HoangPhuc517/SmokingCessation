@@ -17,6 +17,11 @@ namespace SmokingCessation.Infrastructure.Hubs
 			await _hubContext.Clients.User(userId.ToString())
 				.SendAsync("ReceiveNotification", message);
 		}
-	}
+
+        public async Task SendToAllConnectedUsersAsync(string message)
+        {
+            await _hubContext.Clients.All.SendAsync("ReceiveNotification", message);
+        }
+    }
 
 }
