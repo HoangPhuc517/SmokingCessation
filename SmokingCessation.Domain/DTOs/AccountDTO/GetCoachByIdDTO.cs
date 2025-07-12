@@ -11,9 +11,9 @@
 		public string Gender { get; set; }
 		public string? Bio { get; set; }
 		public DateTimeOffset CreatedTime { get; set; }
-		public int TotalBlogPosts { get; set; } = 0;
-		public int TotalGroupPosts { get; set; } = 0;
-		public int TotalGroups { get; set; } = 0;
+		public int TotalBlogPosts { get; set; }
+		public int TotalGroupPosts { get; set; }
+		public int TotalGroups { get; set; } 
 		public List<BlogPostsDTO> BlogPosts { get; set; }
 		public List<GroupDTO> Groups { get; set; }
 }
