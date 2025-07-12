@@ -6,5 +6,6 @@ namespace SmokingCessation.Infrastructure.Hubs
 	[Authorize]
 	public class NotificationHub : Hub
 	{
-	}
+
+    }
 }

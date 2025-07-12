@@ -22,7 +22,6 @@ namespace SmokingCessation.Application.Handlers.DailyProgressHandler
         {
             var repo = _unitOfWork.GetRepository<DailyProgress>();
             var query = repo.Entities
-                .Include(c => c.User)
                 .Where(c => c.UserId == request.UserId);
             if (!query.Any()) return BaseResponse<BasePaginatedList<DailyProgressResponse>>.OkResponse("User has no daily progress yet");
             // ✳️ Sắp xếp theo tham số "Sort"

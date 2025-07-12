@@ -1,19 +1,15 @@
 ﻿using SmokingCessation.Application.Commands.Achievement;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
+using SmokingCessation.Domain.Interfaces.Notification;
 namespace SmokingCessation.Application.Handlers.AchievementHandler
 {
     public class CheckUserAchievementHandler : IRequestHandler<CheckUserAchievementCommand>
     {
         private readonly IUnitOfWork _unitOfWork;
-
-        public CheckUserAchievementHandler(IUnitOfWork unitOfWork)
+        private readonly INotificationSender _notificationSender;
+        public CheckUserAchievementHandler(IUnitOfWork unitOfWork, INotificationSender notificationSender)
         {
             _unitOfWork = unitOfWork;
+            _notificationSender = notificationSender;
         }
 
         public async Task Handle(CheckUserAchievementCommand request, CancellationToken cancellationToken)
@@ -87,20 +83,22 @@ namespace SmokingCessation.Application.Handlers.AchievementHandler
                         CreatedTime = DateTimeOffset.UtcNow.ToOffset(TimeSpan.FromHours(7))
                     };
                     await userAchievementRepo.InsertAsync(userAchievement);
+                    var content = $"Congratulation! you have received the {achievement.Title} badge";
+                    var noti = new Notification
+                    {
+                        UserId = user.Id,
+                        Title = "Achievement",
+                        Content = content,
+                        Type = "Achievement",
+                        IsRead = false,
+                    };
+                    await _unitOfWork.GetRepository<Notification>().InsertAsync(noti);
+                    await _notificationSender.SendNotificationToUserAsync(user.Id, content);
                     user.TotalPoint += achievement.Points;
                 }
                 await userRepo.UpdateAsync(user);
                 await _unitOfWork.SaveAsync();
             }
-        }
-        private UserAchievement CreateUserAchievement(Guid userId, Guid achievementId)
-        {
-            return new UserAchievement
-            {
-                UserId = userId,
-                AchievementId = achievementId,
-                CreatedTime = DateTimeOffset.UtcNow.ToOffset(TimeSpan.FromHours(7))
-            };
         }
     }
 }

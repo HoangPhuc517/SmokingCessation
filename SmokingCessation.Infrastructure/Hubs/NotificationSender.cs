@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.SignalR;
-using SmokingCessation.Infrastructure.Externals.Notification;
+using SmokingCessation.Domain.Interfaces.Notification;
 
 namespace SmokingCessation.Infrastructure.Hubs
 {
@@ -16,7 +16,8 @@ namespace SmokingCessation.Infrastructure.Hubs
 		{
 			await _hubContext.Clients.User(userId.ToString())
 				.SendAsync("ReceiveNotification", message);
-		}
+            Console.WriteLine(message);
+        }
 	}
 
 }
