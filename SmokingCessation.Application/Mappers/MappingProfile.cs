@@ -178,6 +178,10 @@ namespace SmokingCessation.Application.Mappers
 
             CreateMap<BasePaginatedList<UserAchievement>, BasePaginatedList<UserAchievementsResponse>>()
                 .ReverseMap();
+            CreateMap<Achievement,AchievementsResponse>()
+                .ReverseMap();
+            CreateMap<BasePaginatedList<Achievement>, BasePaginatedList<AchievementsResponse>>()
+                .ReverseMap();
 
 
             CreateMap<GroupPost, GetOwnPostDTO>()

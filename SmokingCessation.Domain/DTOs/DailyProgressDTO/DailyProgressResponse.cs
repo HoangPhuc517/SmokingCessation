@@ -41,4 +41,12 @@ namespace SmokingCessation.Domain.DTOs.DailyProgressDTO
         [MaxLength(1000)]
         public string? Note { get; set; }
     }
+    public class DailyProgressStatisticResponse
+    {
+        public int TotalDaysTracked { get; set; }
+        public int SmokeFreeDays { get; set; }
+        public decimal TotalMoneySaved { get; set; }
+        public double AverageMood { get; set; }
+        public double AverageCraving { get; set; }
+    }
 }

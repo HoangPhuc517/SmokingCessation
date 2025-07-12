@@ -36,7 +36,7 @@ namespace SmokingCessation.Infrastructure.BackgroundJobs
                     await sender.Send(new CheckUserAchievementCommand(user.Id));
                 }
 
-                await Task.Delay(TimeSpan.FromSeconds(10), stoppingToken);
+                await Task.Delay(TimeSpan.FromSeconds(30), stoppingToken);
             }
         }
     }

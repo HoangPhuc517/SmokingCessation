@@ -10,7 +10,7 @@ namespace SmokingCessation.Presentation
 			   .AddInfrastructureDI()
 			   .AddDomainDI(configuration);
 
-			services.AddScoped<INotificationSender, NotificationSender>();
+			//services.AddScoped<INotificationSender, NotificationSender>();
 			services.AddSwaggerUIAuthentication();
 			services.ConfigureIdentity();
 			services.AddAuthenticationBearer(configuration);

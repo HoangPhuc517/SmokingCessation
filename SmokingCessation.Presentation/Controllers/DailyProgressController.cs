@@ -7,7 +7,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace SmokingCessation.Presentation.Controllers
 {
-	[Route("api/daily-progress")]
+    [Route("api/daily-progress")]
     [ApiController]
     public class DailyProgressController(ISender sender) : ControllerBase
     {
@@ -71,6 +71,34 @@ namespace SmokingCessation.Presentation.Controllers
             {
                 return StatusCode((int)HttpStatusCode.InternalServerError,
                     BaseResponse<BasePaginatedList<DailyProgressResponse>>.FailResponse(
+                        ex.Message, HttpStatusCode.InternalServerError));
+            }
+        }
+        [HttpGet("statistic")]
+        [Authorize]
+        public async Task<ActionResult<BaseResponse<DailyProgressStatisticResponse>>> GetDailyStatistic([FromQuery] BaseSpecification model)
+        {
+            try
+            {
+                var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+                if (userId == null)
+                {
+                    return BadRequest(BaseResponse<DailyProgressStatisticResponse>.FailResponse("userID was not empty"));
+                }
+                var command = new GetDailyStatisticQuery(Guid.Parse(userId));
+                var response = await sender.Send(command);
+
+                return response;
+            }
+            catch (ValidationException ex)
+            {
+                return BadRequest(BaseResponse<DailyProgressStatisticResponse>.FailResponse(
+                    ex.Message, HttpStatusCode.BadRequest));
+            }
+            catch (Exception ex)
+            {
+                return StatusCode((int)HttpStatusCode.InternalServerError,
+                    BaseResponse<DailyProgressStatisticResponse>.FailResponse(
                         ex.Message, HttpStatusCode.InternalServerError));
             }
         }
