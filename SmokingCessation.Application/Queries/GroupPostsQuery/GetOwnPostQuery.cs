@@ -4,9 +4,11 @@ namespace SmokingCessation.Application.Queries.GroupPostsQuery
 {
 	public class GetOwnPostQuery : IRequest<BasePaginatedList<GetOwnPostDTO>>
 	{
+		public Guid groupId { get; set; }
 		public GroupPostSpecifications SpecParams { get; set; }
-		public GetOwnPostQuery(GroupPostSpecifications specParams)
+		public GetOwnPostQuery(Guid groupId, GroupPostSpecifications specParams)
 		{
+			this.groupId = groupId;
 			SpecParams = specParams;
 		}
 	}
