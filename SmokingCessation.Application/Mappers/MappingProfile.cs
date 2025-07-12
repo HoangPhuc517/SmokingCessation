@@ -179,6 +179,11 @@ namespace SmokingCessation.Application.Mappers
             CreateMap<BasePaginatedList<UserAchievement>, BasePaginatedList<UserAchievementsResponse>>()
                 .ReverseMap();
 
+
+            CreateMap<GroupPost, GetOwnPostDTO>()
+				.ForMember(dest => dest.TotalComment, opt => opt.MapFrom(src => src.GroupComments.Count))
+                .ReverseMap();
+
         }
     }
 }

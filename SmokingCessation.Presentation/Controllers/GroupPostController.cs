@@ -8,9 +8,7 @@ namespace SmokingCessation.Presentation.Controllers
 	[ApiController]
 	public class GroupPostController(ISender sender) : ControllerBase
 	{
-		/// <summary>
-		/// Admin get list Post.
-		/// </summary>
+		
 		[HttpGet]
 		[Authorize(Roles = RoleNames.Admin)]
 		public async Task<ActionResult<BasePaginatedList<GetGroupPostDTO>>> GetAllGroupPosts([FromQuery] GroupPostSpecifications specifications)
@@ -21,9 +19,6 @@ namespace SmokingCessation.Presentation.Controllers
 		}
 
 
-		/// <summary>
-		/// Lấy post detiail.
-		/// </summary>
 		[HttpGet]
 		[Route("{id}")]
 		public async Task<ActionResult<GetGroupPostDTO>> GetGroupPostById(Guid id)
@@ -34,9 +29,7 @@ namespace SmokingCessation.Presentation.Controllers
 		}
 
 
-		/// <summary>
-		/// Lấy tất cả post trong group.
-		/// </summary>
+		
 		[HttpGet]
 		[Route("by-group/{groupId}")]
 		public async Task<ActionResult<BasePaginatedList<GetPostByGroupIdDTO>>> GetListPostByGroupId(Guid groupId, [FromQuery] GroupPostSpecifications specifications)
@@ -46,10 +39,16 @@ namespace SmokingCessation.Presentation.Controllers
 			return await sender.Send(query);
 		}
 
+		[HttpGet]
+		[Route("own-posts")]
+		public async Task<ActionResult<BasePaginatedList<GetOwnPostDTO>>> GetOwnPosts([FromQuery] GroupPostSpecifications specifications)
+		{
+			var query = new GetOwnPostQuery(specifications);
 
-		/// <summary>
-		/// Update post (chỉ author của bài post đó or role Admin mới update được).
-		/// </summary>
+			return await sender.Send(query);
+		}
+
+
 		[HttpPut]
 		[Route("{id}")]
 		public async Task<IActionResult> UpdateGroupPost(Guid id, [FromForm] UpdateGroupPostDTO updatedto)
@@ -60,9 +59,7 @@ namespace SmokingCessation.Presentation.Controllers
 		}
 
 
-		/// <summary>
-		/// Create post (chỉ member trong group đó or role Admin mới create được).
-		/// </summary>
+		
 		[HttpPost]
 		[Route("create")]
 		public async Task<ActionResult<string>> CreateGroupPost([FromForm] CreateGroupPostDTO createDTO)

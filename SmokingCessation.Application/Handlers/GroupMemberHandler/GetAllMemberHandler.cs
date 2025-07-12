@@ -1,10 +1,7 @@
 ﻿using SmokingCessation.Application.Queries.GroupMemberQuery;
-using SmokingCessation.Domain.DTOs.AccountDTO;
 using SmokingCessation.Domain.DTOs.GroupMemberDTO;
 using SmokingCessation.Domain.Enums;
-using SmokingCessation.Domain.Enums.GroupEnums;
 using SmokingCessation.Domain.Enums.UserEnums;
-using SmokingCessation.Domain.Enums.UserSortField;
 using System.Linq.Expressions;
 
 namespace SmokingCessation.Application.Handlers.GroupMemberHandler
@@ -26,6 +23,7 @@ namespace SmokingCessation.Application.Handlers.GroupMemberHandler
 			var list = await _unitOfWork
 				.GetRepository<GroupMember>()
 				.GetPaginationWithIncludesAsync(
+				predicate: g => g.GroupId == request.GroupId,
 				pageIndex: request.SpecParams.PageIndex,
 				includes: g => g.Include(u => u.User),
 				pageSize: request.SpecParams.PageSize,
