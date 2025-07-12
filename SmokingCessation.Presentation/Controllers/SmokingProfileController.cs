@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using SmokingCessation.Application.Commands.Feedback;
 using SmokingCessation.Application.Commands.SmokingProfile;
 using SmokingCessation.Application.Queries.Feedback;

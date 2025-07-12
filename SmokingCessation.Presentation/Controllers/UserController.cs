@@ -49,7 +49,6 @@ namespace SmokingCessation.Presentation.Controllers
 			return await sender.Send(command);
 		}
 
-
 		/// <summary>
 		/// User Update Profile.
 		/// </summary>
@@ -61,7 +60,6 @@ namespace SmokingCessation.Presentation.Controllers
 
 			return await sender.Send(command);
 		}
-
 
 		/// <summary>
 		/// Thông tin user

@@ -1,9 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using SmokingCessation.Application.Queries.Achievement;
-using SmokingCessation.Application.Queries.Feedback;
+﻿using SmokingCessation.Application.Queries.Achievement;
 using SmokingCessation.Domain.DTOs.AchievementsDTO;
-using SmokingCessation.Domain.DTOs.DailyProgressDTO;
 using SmokingCessation.Domain.DTOs.FeedbackDTO;
 using SmokingCessation.Domain.Specifications.Base;
 using System.ComponentModel.DataAnnotations;
@@ -41,10 +37,11 @@ namespace SmokingCessation.Presentation.Controllers
             }
 
         }
-        /// <summary>
-        /// Get User achievement
-        /// </summary>
-        [HttpGet("user")]
+
+		/// <summary>
+		/// Get User achievement
+		/// </summary>
+		[HttpGet("user")]
         [Authorize]
         public async Task<ActionResult<BaseResponse<BasePaginatedList<UserAchievementsResponse>>>> GetAchievementForUser([FromQuery] BaseSpecification param)
         {
