@@ -1,16 +1,12 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using SmokingCessation.Application.Queries.Achievement;
-using SmokingCessation.Application.Queries.Feedback;
+﻿using SmokingCessation.Application.Queries.Achievement;
 using SmokingCessation.Domain.DTOs.AchievementsDTO;
-using SmokingCessation.Domain.DTOs.DailyProgressDTO;
 using SmokingCessation.Domain.DTOs.FeedbackDTO;
 using SmokingCessation.Domain.Specifications.Base;
 using System.ComponentModel.DataAnnotations;
 
 namespace SmokingCessation.Presentation.Controllers
 {
-    [Route("api/[controller]")]
+	[Route("api/achievement")]
     [ApiController]
     public class AchievementController(ISender sender) : ControllerBase
     {

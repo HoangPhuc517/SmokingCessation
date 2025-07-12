@@ -9,6 +9,7 @@ namespace SmokingCessation.Domain.DTOs.GroupDTO
 		public string? Description { get; set; }
 		public int TotalMembers { get; set; }
 		public bool IsPublic { get; set; }
+		public bool IsJoined { get; set; }
 		public DateTimeOffset CreatedTime { get; set; }
 		public OwnerDTO CreateBy { get; set; }
 	}

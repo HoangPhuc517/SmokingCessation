@@ -1,14 +1,11 @@
-﻿using SmokingCessation.Application.Commands.Feedback;
-using SmokingCessation.Application.Commands.SmokingProfile;
-using SmokingCessation.Application.Queries.Feedback;
+﻿using SmokingCessation.Application.Commands.SmokingProfile;
 using SmokingCessation.Application.Queries.SmokingProfile;
-using SmokingCessation.Domain.DTOs.FeedbackDTO;
 using SmokingCessation.Domain.DTOs.SmokingProfileDTO;
 using System.ComponentModel.DataAnnotations;
 
 namespace SmokingCessation.Presentation.Controllers
 {
-    [Route("api/[controller]")]
+	[Route("api/smoking-profile")]
     [ApiController]
     public class SmokingProfileController(ISender sender) : ControllerBase
     {

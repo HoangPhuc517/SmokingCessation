@@ -10,16 +10,18 @@ namespace SmokingCessation.Application.Handlers.GroupHandler
 	{
 		private readonly IUnitOfWork _unitOfWork;
 		private readonly IMapper _mapper;
+		private readonly IUserContextService _userContextService;
 
-		public GetAllGroupsHandler(IUnitOfWork unitOfWork, IMapper mapper)
+		public GetAllGroupsHandler(IUnitOfWork unitOfWork, IMapper mapper, IUserContextService userContextService)
 		{
 			_unitOfWork = unitOfWork;
 			_mapper = mapper;
+			_userContextService = userContextService;
 		}
 
 		public async Task<BasePaginatedList<GetAllGroupDTO>> Handle(GetAllGroupsQuery request, CancellationToken cancellationToken)
 		{
-
+			var userId = _userContextService.GetUserId();
 			var orderByExpr = GetOrderBy(request.SpecParams.SortField);
 
 			var list = await _unitOfWork
@@ -27,13 +29,24 @@ namespace SmokingCessation.Application.Handlers.GroupHandler
 				.GetPaginationWithIncludesAsync(
 				keyword: request.SpecParams.Search,
 				pageIndex: request.SpecParams.PageIndex,
-				includes: g => g.Include(u => u.Creator),
+				includes: g => g.Include(u => u.Creator).Include(m => m.GroupMembers),
 				pageSize: request.SpecParams.PageSize,
 				orderBy: orderByExpr,
 				isDescending: request.SpecParams.Sort == SortEnum.Descending
 				);
 
-			return _mapper.Map<BasePaginatedList<GetAllGroupDTO>>(list);
+			
+			var mappedList  = _mapper.Map<BasePaginatedList<GetAllGroupDTO>>(list);
+
+			 mappedList.Items.ToList().ForEach(dto =>
+			{
+				dto.IsJoined = list.Items.Any(entity =>
+					entity.Id == dto.Id &&
+					entity.GroupMembers.Any(m => m.UserId == userId)
+				);
+			});
+
+			return mappedList;
 
 		}
 

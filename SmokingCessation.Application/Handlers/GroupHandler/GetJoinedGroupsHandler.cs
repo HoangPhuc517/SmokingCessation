@@ -36,7 +36,14 @@ namespace SmokingCessation.Application.Handlers.GroupHandler
 				isDescending: request.SpecParams.Sort == SortEnum.Descending
 				);
 
-			return _mapper.Map<BasePaginatedList<GetAllGroupDTO>>(list);
+			var mappedList = _mapper.Map<BasePaginatedList<GetAllGroupDTO>>(list);
+
+			mappedList.Items.ToList().ForEach(dto =>
+			{
+				dto.IsJoined = list.Items.Any(g => g.Id == dto.Id && g.GroupMembers.Any(m => m.UserId == userId));
+			});
+
+			return mappedList;
 
 		}
 

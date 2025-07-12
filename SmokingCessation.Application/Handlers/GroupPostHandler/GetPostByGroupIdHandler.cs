@@ -20,11 +20,18 @@ namespace SmokingCessation.Application.Handlers.GroupPostHandler
 		{
 			var orderByExpr = GetOrderBy(request.SpecParams.SortField);
 
+			Expression<Func<GroupPost, bool>>? predicate = null;
+			predicate = u => u.GroupId == request.GroupId;
+			if (request.SpecParams.IsAnonymous.HasValue)
+			{
+				predicate = u => u.GroupId == request.GroupId && u.IsAnonymous == request.SpecParams.IsAnonymous;
+			}
+
 			var list = await _unitOfWork
 				.GetRepository<GroupPost>()
 				.GetPaginationWithIncludesAsync(
 				keyword: request.SpecParams.Search,
-				predicate: p => p.GroupId == request.GroupId,
+				predicate: predicate,
 				includes: p => p.Include(g => g.Group).Include(u => u.Author).Include(c => c.GroupComments).ThenInclude(u => u.Author),
 				pageIndex: request.SpecParams.PageIndex,
 				pageSize: request.SpecParams.PageSize,
