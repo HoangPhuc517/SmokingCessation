@@ -1,18 +1,13 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using SmokingCessation.Application.Commands.DailyProgress;
-using SmokingCessation.Application.Commands.Feedback;
+﻿using SmokingCessation.Application.Commands.DailyProgress;
 using SmokingCessation.Application.Queries.DailyProgress;
 using SmokingCessation.Domain.DTOs.DailyProgressDTO;
-using SmokingCessation.Domain.DTOs.FeedbackDTO;
 using SmokingCessation.Domain.DTOs.SmokingProfileDTO;
 using SmokingCessation.Domain.Specifications.Base;
 using System.ComponentModel.DataAnnotations;
-using System.Runtime.InteropServices;
 
 namespace SmokingCessation.Presentation.Controllers
 {
-    [Route("api/[controller]")]
+	[Route("api/daily-progress")]
     [ApiController]
     public class DailyProgressController(ISender sender) : ControllerBase
     {
