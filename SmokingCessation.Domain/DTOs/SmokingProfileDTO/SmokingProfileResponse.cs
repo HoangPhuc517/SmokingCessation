@@ -15,6 +15,7 @@ namespace SmokingCessation.Domain.DTOs.SmokingProfileDTO
         public string SmokingTriggers { get; set; }
         public int QuitAttempts { get; set; }
         public string? HealthConcerns { get; set; }
+        public DateTimeOffset CreatedTime { get; set; }  
     }
     public class CreateSmokingProfile
     {
