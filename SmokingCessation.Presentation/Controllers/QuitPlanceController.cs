@@ -94,5 +94,13 @@ namespace SmokingCessation.Presentation.Controllers
             var result = await sender.Send(query);
             return Ok(result);
         }
+
+        [HttpGet("phrases/current")]
+        public async Task<ActionResult<BasePaginatedList<QuitPlanPhraseResponse>>> GetCurrentQuitPlanPhrases()
+        {
+            var query = new GetQuitPlanPhraseCurrentQuery();
+            var response = await sender.Send(query);
+            return Ok(response);
+        }
     }
 }
