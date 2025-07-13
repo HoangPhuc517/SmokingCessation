@@ -34,6 +34,7 @@ namespace SmokingCessation.Application.Handlers.CommentHandler
                 var blog = await _unitOfWork.GetRepository<BlogPost>()
                                          .Entities
                                          .FirstOrDefaultAsync(b => b.Id == comment.PostId);
+                if (blog == null) throw new BaseException(StatusCodes.Status404NotFound, ErrorMessages.ErrorMessageNotFound);
                 blog.CommentsCount--;
                 _unitOfWork.GetRepository<BlogPost>().Update(blog);
 
