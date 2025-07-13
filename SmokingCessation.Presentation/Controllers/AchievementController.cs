@@ -71,6 +71,9 @@ namespace SmokingCessation.Presentation.Controllers
             }
 
         }
+        /// <summary>
+		/// Get all achievement (sort by pointasc or pointdesc)
+		/// </summary>
         [HttpGet("all")]
         public async Task<ActionResult<BaseResponse<BasePaginatedList<AchievementsResponse>>>> GetAllAchievement([FromQuery] BaseSpecification Params)
         {

@@ -11,7 +11,7 @@ namespace SmokingCessation.Domain.DTOs.SmokingProfileDTO
         public decimal CigarettePrice { get; set; }
         public int CigarettesPerPack { get; set; }
         public int SmokingYears { get; set; }
-        public string? Nicotine { get; set; }
+        public decimal Nicotine { get; set; }
         public string SmokingTriggers { get; set; }
         public int QuitAttempts { get; set; }
         public string? HealthConcerns { get; set; }
@@ -35,8 +35,9 @@ namespace SmokingCessation.Domain.DTOs.SmokingProfileDTO
         [Range(0, 100, ErrorMessage = "SmokingYears must be between 0 and 100.")]
         public int SmokingYears { get; set; }
 
-        [MaxLength(100, ErrorMessage = "Nicotine cannot exceed 100 characters.")]
-        public string? Nicotine { get; set; }
+        [Required(ErrorMessage = "Nicotine is required.")]
+        [Range(0.01, 500, ErrorMessage = "Nicotine must be a positive value.")]
+        public decimal Nicotine { get; set; }
 
         [Required(ErrorMessage = "SmokingTriggers is required.")]
         [MaxLength(500, ErrorMessage = "SmokingTriggers cannot exceed 500 characters.")]
@@ -64,8 +65,8 @@ namespace SmokingCessation.Domain.DTOs.SmokingProfileDTO
         [Range(0, 100, ErrorMessage = "SmokingYears must be between 0 and 100.")]
         public int? SmokingYears { get; set; }
 
-        [MaxLength(100, ErrorMessage = "Nicotine cannot exceed 100 characters.")]
-        public string? Nicotine { get; set; }
+        [Range(0.01, 500, ErrorMessage = "Nicotine must be a positive value.")]
+        public decimal? Nicotine { get; set; }
 
         [MaxLength(500, ErrorMessage = "SmokingTriggers cannot exceed 500 characters.")]
         [MinLength(1, ErrorMessage = "SmokingTriggers cannot be empty.")]
