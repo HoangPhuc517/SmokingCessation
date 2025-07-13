@@ -43,6 +43,7 @@ namespace SmokingCessation.Application.Handlers.DailyProgressHandler
                 var saved = pricePerStick * (user.SmokingProfile.CigarettesPerDay - request.CreateDailyProgressDto.CigarettesSmoked);
                 //if (saved < 0) saved = 0;
                 createDailyProgress.MoneySaved = saved;
+                user.SurveyCompleted = true;
                 await _unitOfWork.GetRepository<DailyProgress>().InsertAsync(createDailyProgress);
                 await _unitOfWork.SaveAsync();
                 _unitOfWork.CommitTransaction();
