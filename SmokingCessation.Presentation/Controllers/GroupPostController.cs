@@ -1,6 +1,7 @@
 ﻿using SmokingCessation.Application.Commands.GroupPostCommand;
 using SmokingCessation.Application.Queries.GroupPostsQuery;
 using SmokingCessation.Domain.DTOs.GroupPostDTO;
+using SmokingCessation.Domain.Specifications;
 
 namespace SmokingCessation.Presentation.Controllers
 {
@@ -46,10 +47,10 @@ namespace SmokingCessation.Presentation.Controllers
 		}
 
 		[HttpGet]
-		[Route("own-posts")]
-		public async Task<ActionResult<BasePaginatedList<GetOwnPostDTO>>> GetOwnPosts([FromQuery] GroupPostSpecifications specifications)
+		[Route("own-posts/{groupId}")]
+		public async Task<ActionResult<BasePaginatedList<GetOwnPostDTO>>> GetOwnPosts(Guid groupId,[FromQuery] GroupPostSpecifications specifications)
 		{
-			var query = new GetOwnPostQuery(specifications);
+			var query = new GetOwnPostQuery(groupId, specifications);
 
 			return await sender.Send(query);
 		}

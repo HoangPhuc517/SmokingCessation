@@ -958,9 +958,8 @@ namespace SmokingCessation.Infrastructure.Migrations
                     b.Property<DateTimeOffset>("LastUpdatedTime")
                         .HasColumnType("datetimeoffset");
 
-                    b.Property<string>("Nicotine")
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                    b.Property<decimal>("Nicotine")
+                        .HasColumnType("decimal(5,2)");
 
                     b.Property<int>("QuitAttempts")
                         .HasColumnType("int");

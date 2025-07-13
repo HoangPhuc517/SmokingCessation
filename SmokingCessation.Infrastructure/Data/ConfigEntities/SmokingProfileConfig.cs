@@ -14,7 +14,7 @@ namespace SmokingCessation.Infrastructure.Data.ConfigEntities
             builder.Property(x => x.CigarettePrice).HasColumnType("decimal(18,2)").IsRequired();
             builder.Property(x => x.CigarettesPerPack).IsRequired();
             builder.Property(x => x.SmokingYears).IsRequired();
-            builder.Property(x => x.Nicotine).HasMaxLength(100);
+            builder.Property(x => x.Nicotine).HasColumnType("decimal(5,2)").IsRequired(); ;
             builder.Property(x => x.SmokingTriggers).HasMaxLength(500);
             builder.Property(x => x.QuitAttempts).IsRequired();
             builder.Property(x => x.HealthConcerns).HasMaxLength(500);

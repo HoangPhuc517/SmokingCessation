@@ -55,9 +55,9 @@ namespace SmokingCessation.Application.Handlers.SmokingProfileHandler
                     isChanged = true;
                 }
 
-                if (!string.IsNullOrEmpty(data.Nicotine) && updateSmoking.Nicotine != data.Nicotine)
+                if (data.Nicotine.HasValue && updateSmoking.Nicotine != data.Nicotine.Value)
                 {
-                    updateSmoking.Nicotine = data.Nicotine;
+                    updateSmoking.Nicotine = data.Nicotine.Value;
                     isChanged = true;
                 }
 

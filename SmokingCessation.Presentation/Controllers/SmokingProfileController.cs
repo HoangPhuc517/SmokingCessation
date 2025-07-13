@@ -94,7 +94,7 @@ namespace SmokingCessation.Presentation.Controllers
             {
                 return StatusCode((int)HttpStatusCode.InternalServerError,
                     BaseResponse<SmokingProfileResponse>.FailResponse(
-                        "An internal error occurred", HttpStatusCode.InternalServerError));
+                        ex.Message, HttpStatusCode.InternalServerError));
             }
         }
     }

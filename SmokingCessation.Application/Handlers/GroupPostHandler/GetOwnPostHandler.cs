@@ -24,10 +24,10 @@ namespace SmokingCessation.Application.Handlers.GroupPostHandler
 			var orderByExpr = GetOrderBy(request.SpecParams.SortField);
 
 			Expression<Func<GroupPost, bool>>? predicate = null;
-			predicate = u => u.AuthorId == userId;
+			predicate = u => u.AuthorId == userId && u.GroupId == request.groupId;
 			if (request.SpecParams.IsAnonymous.HasValue)
 			{
-				predicate = u => u.AuthorId == userId && u.IsAnonymous == request.SpecParams.IsAnonymous;
+				predicate = u => u.AuthorId == userId && u.GroupId == request.groupId && u.IsAnonymous == request.SpecParams.IsAnonymous ;
 			}
 
 			var list = await _unitOfWork
