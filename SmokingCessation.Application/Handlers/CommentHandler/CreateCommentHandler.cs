@@ -31,6 +31,10 @@ namespace SmokingCessation.Application.Handlers.CommentHandler
                 await _unitOfWork.GetRepository<BlogComment>().InsertAsync(comment);
 
                 var blogPost = await _unitOfWork.GetRepository<BlogPost>().GetByIdAsync(request.CreateCommentRequest.PostId);
+                if (blogPost == null)
+                {
+                    throw new BaseException(StatusCodes.Status404NotFound, ErrorMessages.ErrorMessageNotFound);
+                }
                 blogPost.CommentsCount++;
                 _unitOfWork.GetRepository<BlogPost>().Update(blogPost);
                 await _unitOfWork.SaveAsync();
