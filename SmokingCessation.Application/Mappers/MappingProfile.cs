@@ -17,6 +17,7 @@ using SmokingCessation.Domain.DTOs.AuthenDTO;
 using SmokingCessation.Domain.DTOs.CommentDTO;
 using SmokingCessation.Domain.DTOs.DailyProgressDTO;
 using SmokingCessation.Domain.DTOs.SmokingProfileDTO;
+using SmokingCessation.Domain.DTOs.TransactionDTO;
 namespace SmokingCessation.Application.Mappers
 {
     public class MappingProfile : Profile
@@ -184,6 +185,15 @@ namespace SmokingCessation.Application.Mappers
 				.ForMember(dest => dest.TotalComment, opt => opt.MapFrom(src => src.GroupComments.Count))
                 .ReverseMap();
 
-        }
+
+			CreateMap<Transaction, GetAllTransactionDTO>()
+			   .ForMember(dest => dest.Payer, opt => opt.MapFrom(src => src.Subscription.User))
+			   .ReverseMap();
+
+			CreateMap<User, Payer>()
+			   .ForMember(dest => dest.FullName, opt => opt.MapFrom(src => src.LastName + " " + src.FirstName))
+			   .ReverseMap();
+
+		}
     }
 }
