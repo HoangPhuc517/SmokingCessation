@@ -1,4 +1,5 @@
 ﻿using SmokingCessation.Application.Queries.Account;
+using SmokingCessation.Domain.DTOs.AccountDTO;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace SmokingCessation.Application.Handlers.Account
 {
-    public class GetNumberShipNameHandler : IRequestHandler<GetNumberShipNameQuery, string>
+    public class GetNumberShipNameHandler : IRequestHandler<GetNumberShipNameQuery, UserCustomTamDTO>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IUserContextService _userContextService;
@@ -17,23 +18,22 @@ namespace SmokingCessation.Application.Handlers.Account
             _unitOfWork = unitOfWork;
             _userContextService = userContextService;
         }
-        public async Task<string> Handle(GetNumberShipNameQuery request, CancellationToken cancellationToken)
+
+        public async Task<UserCustomTamDTO> Handle(GetNumberShipNameQuery request, CancellationToken cancellationToken)
         {
             try
             {
                 var userId = _userContextService.GetUserId();
-                var user = _unitOfWork.GetRepository<User>()
+                var user = await _unitOfWork.GetRepository<User>()
                                       .Entities
-                                      .FirstOrDefault(u => u.Id == userId);
-                if (user == null)
+                                      .FirstOrDefaultAsync(_ => _.Id == userId, cancellationToken);
+                if (user == null) throw new BaseException(StatusCodes.Status404NotFound, ErrorMessages.ErrorMessageNotFound);
+
+                return new UserCustomTamDTO
                 {
-                    throw new BaseException(StatusCodes.Status404NotFound, ErrorMessages.ErrorMessageNotFound);
-                }
-                if (string.IsNullOrEmpty(user.MemberShipName))
-                {
-                    throw new BaseException(StatusCodes.Status404NotFound, "Membership name is null!");
-                }
-                return user.MemberShipName;
+                    MemberShipName = user.MemberShipName,
+                    SurveyCompleted = user.SurveyCompleted
+                };
             }
             catch
             {
