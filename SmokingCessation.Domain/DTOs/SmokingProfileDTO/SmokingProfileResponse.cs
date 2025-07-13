@@ -24,7 +24,7 @@ namespace SmokingCessation.Domain.DTOs.SmokingProfileDTO
         public int CigarettesPerDay { get; set; }
 
         [Required(ErrorMessage = "CigarettePrice is required.")]
-        [Range(0.01, 1000, ErrorMessage = "CigarettePrice must be a positive value.")]
+        [Range(10000, 100000, ErrorMessage = "CigarettePrice must be a positive value.")]
         public decimal CigarettePrice { get; set; }
 
         [Required(ErrorMessage = "CigarettesPerPack is required.")]
@@ -56,7 +56,7 @@ namespace SmokingCessation.Domain.DTOs.SmokingProfileDTO
         [Range(1, 100, ErrorMessage = "CigarettesPerDay must be between 1 and 100.")]
         public int? CigarettesPerDay { get; set; }
 
-        [Range(0.01, 1000, ErrorMessage = "CigarettePrice must be a positive value.")]
+        [Range(10000, 100000, ErrorMessage = "CigarettePrice must be a positive value.")]
         public decimal? CigarettePrice { get; set; }
 
         [Range(1, 100, ErrorMessage = "CigarettesPerPack must be between 1 and 100.")]
