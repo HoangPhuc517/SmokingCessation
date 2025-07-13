@@ -200,8 +200,6 @@ namespace SmokingCessation.Application.Mappers
 			   .ForMember(dest => dest.FullName, opt => opt.MapFrom(src => src.LastName + " " + src.FirstName))
 			   .ReverseMap();
 
-		}
-
             CreateMap<Notification, NotificationResponse>()
                 .ReverseMap();
             //CreateMap<BasePaginatedList<Notification>, BasePaginatedList<NotificationResponse>>()
