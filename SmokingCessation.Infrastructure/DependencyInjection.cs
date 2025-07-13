@@ -59,7 +59,6 @@ namespace SmokingCessation.Infrastructure
 
             // Registering the hub
             services.AddHostedService<AchievementBackgroundService>();
-			services.AddHostedService<MotivationNotificationBackgroundService>();
 
 
             return services;
