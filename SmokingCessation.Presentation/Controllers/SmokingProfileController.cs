@@ -1,30 +1,33 @@
-﻿using SmokingCessation.Application.Commands.Feedback;
+using Microsoft.AspNetCore.Authorization;
+using SmokingCessation.Application.Commands.Feedback;
 using SmokingCessation.Application.Commands.SmokingProfile;
 using SmokingCessation.Application.Queries.Feedback;
 using SmokingCessation.Application.Queries.SmokingProfile;
+using SmokingCessation.Domain.Base;
 using SmokingCessation.Domain.DTOs.FeedbackDTO;
 using SmokingCessation.Domain.DTOs.SmokingProfileDTO;
 using System.ComponentModel.DataAnnotations;
 
 namespace SmokingCessation.Presentation.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/smoking-profile")]
     [ApiController]
+    [Authorize]
     public class SmokingProfileController(ISender sender) : ControllerBase
     {
         [HttpPost]
-        public async Task<ActionResult<BaseResponse<SmokingProfileResponse>>> CreateFeedback([FromBody] CreateSmokingProfile request)
+        public async Task<ActionResult<BaseResponse<SmokingProfileResponse>>> CreateSmokingProfile([FromBody] CreateSmokingProfile request)
         {
             try
             {
                 var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
                 if (userId == null) {
-                    return BadRequest(BaseResponse<SmokingProfileResponse>.FailResponse("userID was not empty"));
+                    return BaseResponse<SmokingProfileResponse>.FailResponse("userID is empty");
                 }
                 var command = new CreateSmokingProfileCommand(request, Guid.Parse(userId));
                 var response = await sender.Send(command);
                 
-                return Ok(BaseResponse<SmokingProfileResponse>.OkResponse(response, "Smoking profile created successfully"));
+                return BaseResponse<SmokingProfileResponse>.OkResponse(response, "Smoking profile created successfully");
             }
             catch (ValidationException ex)
             {
@@ -39,14 +42,14 @@ namespace SmokingCessation.Presentation.Controllers
             }
         }
         [HttpGet]
-        public async Task<ActionResult<BaseResponse<SmokingProfileResponse>>> GetFeedbackByUserId()
+        public async Task<ActionResult<BaseResponse<SmokingProfileResponse>>> GetSmokingProfileByUserId()
         {
             try
             {
                 var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
                 if (userId == null)
                 {
-                    return BaseResponse<SmokingProfileResponse>.FailResponse("userID was not empty", HttpStatusCode.BadRequest);
+                    return BadRequest(BaseResponse<SmokingProfileResponse>.FailResponse("userID is empty"));
                 }
                 var query = new GetSmokingProfileQuery(Guid.Parse(userId));
                 var response = await sender.Send(query);
@@ -68,7 +71,7 @@ namespace SmokingCessation.Presentation.Controllers
 
         }
         [HttpPatch]
-        public async Task<ActionResult<BaseResponse<SmokingProfileResponse>>> UpdateFeedback(Guid smokingProfileId, [FromBody] UpdateSmokingProfile model)
+        public async Task<ActionResult<BaseResponse<SmokingProfileResponse>>> UpdateSmokingProfile(Guid smokingProfileId, [FromBody] UpdateSmokingProfile model)
         {
             try
             {

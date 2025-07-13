@@ -20,6 +20,7 @@ namespace SmokingCessation.Application.Handlers.Account
 			var coach = await _unitOfWork.GetRepository<User>()
 				.FirstOrDefaultWithIncludesAsync(u => u.Id == request.CoachId ,
 				q => q.Include(b => b.BlogPosts)
+					.Include(gm => gm.GroupPosts)
 					.Include(gm => gm.GroupMembers)
 					.ThenInclude(g => g.Group));
 

@@ -40,7 +40,7 @@ namespace SmokingCessation.Presentation.Controllers
 		/// Lấy coach profile. (Author (Admin, Member))
 		/// </summary>
 		[HttpGet]
-		[Authorize(Roles = RoleNames.MemberOrAdmin)]
+		//[Authorize(Roles = RoleNames.MemberOrAdmin)]
 		[Route("get-coach/{coachId}")]
 		public async Task<ActionResult<GetCoachByIdDTO>> GetCoachById(Guid coachId)
 		{
@@ -48,7 +48,6 @@ namespace SmokingCessation.Presentation.Controllers
 
 			return await sender.Send(command);
 		}
-
 
 		/// <summary>
 		/// User Update Profile.
@@ -61,7 +60,6 @@ namespace SmokingCessation.Presentation.Controllers
 
 			return await sender.Send(command);
 		}
-
 
 		/// <summary>
 		/// Thông tin user

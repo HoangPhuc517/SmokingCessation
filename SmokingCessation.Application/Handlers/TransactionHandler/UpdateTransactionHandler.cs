@@ -52,6 +52,7 @@ namespace SmokingCessation.Application.Handlers.TransactionHandler
 							.FirstOrDefaultAsync(u => u.Id == subscription.UserId);
 
 						user.AvailablePlan = subscription.Plan.DurationInDays;
+						user.MemberShipName = subscription.Plan.Name;
 
 						await _unitOfWork.GetRepository<Subscription>().UpdateAsync(subscription);
 						await _unitOfWork.GetRepository<User>().UpdateAsync(user);

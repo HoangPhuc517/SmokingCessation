@@ -1,16 +1,12 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using SmokingCessation.Application.Queries.Achievement;
-using SmokingCessation.Application.Queries.Feedback;
+﻿using SmokingCessation.Application.Queries.Achievement;
 using SmokingCessation.Domain.DTOs.AchievementsDTO;
-using SmokingCessation.Domain.DTOs.DailyProgressDTO;
 using SmokingCessation.Domain.DTOs.FeedbackDTO;
 using SmokingCessation.Domain.Specifications.Base;
 using System.ComponentModel.DataAnnotations;
 
 namespace SmokingCessation.Presentation.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/achievement")]
     [ApiController]
     public class AchievementController(ISender sender) : ControllerBase
     {
@@ -18,7 +14,7 @@ namespace SmokingCessation.Presentation.Controllers
         /// Get Ranking (sort by pointasc or pointdesc)
         /// </summary>
         [HttpGet]
-        public async Task<ActionResult<BasePaginatedList<RankingDto>>> GetAllFeedback([FromQuery] BaseSpecification Params)
+        public async Task<ActionResult<BasePaginatedList<RankingDto>>> GetRanking([FromQuery] BaseSpecification Params)
         {
             try
             {
@@ -41,10 +37,11 @@ namespace SmokingCessation.Presentation.Controllers
             }
 
         }
-        /// <summary>
-        /// Get User achievement
-        /// </summary>
-        [HttpGet("user")]
+
+		/// <summary>
+		/// Get User achievement
+		/// </summary>
+		[HttpGet("user")]
         [Authorize]
         public async Task<ActionResult<BaseResponse<BasePaginatedList<UserAchievementsResponse>>>> GetAchievementForUser([FromQuery] BaseSpecification param)
         {
@@ -53,7 +50,7 @@ namespace SmokingCessation.Presentation.Controllers
                 var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
                 if (userId == null)
                 {
-                    return BadRequest(BaseResponse<BasePaginatedList<UserAchievementsResponse>>.FailResponse("userID was not empty"));
+                    return BadRequest(BaseResponse<BasePaginatedList<UserAchievementsResponse>>.FailResponse("userID is empty"));
                 }
                 var query = new GetAchievemenOfUserQuery(param, Guid.Parse(userId));
                 var response = await sender.Send(query);
@@ -70,7 +67,30 @@ namespace SmokingCessation.Presentation.Controllers
 
                 return StatusCode((int)HttpStatusCode.InternalServerError,
                     BaseResponse<BasePaginatedList<FeedbackResponse>>.FailResponse(
-                        "An unexpected error occurred while retrieving ranking.", HttpStatusCode.InternalServerError));
+                        "An unexpected error occurred while retrieving get user achievement.", HttpStatusCode.InternalServerError));
+            }
+
+        }
+        [HttpGet("all")]
+        public async Task<ActionResult<BaseResponse<BasePaginatedList<AchievementsResponse>>>> GetAllAchievement([FromQuery] BaseSpecification Params)
+        {
+            try
+            {
+                var query = new GetAllAchievementQuery(Params);
+                var response = await sender.Send(query);
+                return BaseResponse<BasePaginatedList<AchievementsResponse>>.OkResponse(response, "Successfully retrieved ranking list.");
+            }
+            catch (ValidationException ex)
+            {
+                return BadRequest(BaseResponse<BasePaginatedList<AchievementsResponse>>.FailResponse(
+                    ex.Message, HttpStatusCode.BadRequest));
+            }
+            catch (Exception ex)
+            {
+
+                return StatusCode((int)HttpStatusCode.InternalServerError,
+                    BaseResponse<BasePaginatedList<FeedbackResponse>>.FailResponse(
+                        ex.Message, HttpStatusCode.InternalServerError));
             }
 
         }

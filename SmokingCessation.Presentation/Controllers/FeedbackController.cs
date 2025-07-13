@@ -7,7 +7,7 @@ using System.Runtime.InteropServices;
 
 namespace SmokingCessation.Presentation.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/feedback")]
     [ApiController]
     public class FeedbackController(ISender sender) : ControllerBase
     {

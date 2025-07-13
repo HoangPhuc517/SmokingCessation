@@ -37,7 +37,7 @@ namespace SmokingCessation.Application.Handlers.GroupHandler
 				{
 					GroupId = group.Id,
 					UserId = userId,
-					Role = GroupRoles.Member.ToString()
+					Role = GroupRoles.Owner.ToString()
 				};
 			
 				await _unitOfWork.GetRepository<GroupMember>().InsertAsync(member);
