@@ -80,7 +80,7 @@ namespace SmokingCessation.Presentation.Controllers
 		}
 
 		[HttpGet("numbership-name")]
-        public async Task<IActionResult> GetNumberShipName()
+        public async Task<ActionResult<UserCustomTamDTO>> GetNumberShipName()
         {
             var query = new GetNumberShipNameQuery();
             var result = await sender.Send(query);
