@@ -18,6 +18,7 @@ using SmokingCessation.Domain.DTOs.CommentDTO;
 using SmokingCessation.Domain.DTOs.DailyProgressDTO;
 using SmokingCessation.Domain.DTOs.SmokingProfileDTO;
 using SmokingCessation.Domain.DTOs.TransactionDTO;
+using SmokingCessation.Domain.DTOs.NotificationDTO;
 namespace SmokingCessation.Application.Mappers
 {
     public class MappingProfile : Profile
@@ -179,11 +180,16 @@ namespace SmokingCessation.Application.Mappers
 
             CreateMap<BasePaginatedList<UserAchievement>, BasePaginatedList<UserAchievementsResponse>>()
                 .ReverseMap();
+            CreateMap<Achievement,AchievementsResponse>()
+                .ReverseMap();
+            CreateMap<BasePaginatedList<Achievement>, BasePaginatedList<AchievementsResponse>>()
+                .ReverseMap();
 
 
             CreateMap<GroupPost, GetOwnPostDTO>()
 				.ForMember(dest => dest.TotalComment, opt => opt.MapFrom(src => src.GroupComments.Count))
                 .ReverseMap();
+
 
 
 			CreateMap<Transaction, GetAllTransactionDTO>()
@@ -195,5 +201,13 @@ namespace SmokingCessation.Application.Mappers
 			   .ReverseMap();
 
 		}
+
+            CreateMap<Notification, NotificationResponse>()
+                .ReverseMap();
+            //CreateMap<BasePaginatedList<Notification>, BasePaginatedList<NotificationResponse>>()
+            //    .ReverseMap();
+
+        }
+
     }
 }

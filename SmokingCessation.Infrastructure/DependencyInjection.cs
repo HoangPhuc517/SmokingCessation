@@ -31,7 +31,7 @@ namespace SmokingCessation.Infrastructure
 
 			services.AddScoped<IUnitOfWork, UnitOfWork>();
 			services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
-			services.AddScoped<INotificationSender, NotificationSender>();
+			services.AddScoped<Domain.Interfaces.Notification.INotificationSender, NotificationSender>();
             services.AddScoped<IChatSender, ChatSender>();
 
 			services.AddScoped<IEmailService, EmailService>();
@@ -59,7 +59,6 @@ namespace SmokingCessation.Infrastructure
 
             // Registering the hub
             services.AddHostedService<AchievementBackgroundService>();
-			services.AddHostedService<MotivationNotificationBackgroundService>();
 
 
             return services;
