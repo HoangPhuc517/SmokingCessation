@@ -78,5 +78,13 @@ namespace SmokingCessation.Presentation.Controllers
 			var result = await sender.Send(query);
 			return Ok(result);
 		}
-	}
+
+		[HttpGet("numbership-name")]
+        public async Task<IActionResult> GetNumberShipName()
+        {
+            var query = new GetNumberShipNameQuery();
+            var result = await sender.Send(query);
+            return Ok(result);
+        }
+    }
 }
